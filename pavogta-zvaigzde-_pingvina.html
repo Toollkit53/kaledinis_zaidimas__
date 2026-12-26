@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pavogta žvaigždė</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--text:#1d1d22;--muted:#6b6b76;--on:#00d4c4;--off:#d9d5ca;--accent:#4f46e5;--hint:#ff4fa3;--wall:#3b82c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151b;--card:#1f1f28;--text:#f1f1f5;--muted:#9a9aa8;--on:#2ef2e0;--off:#33333f;--accent:#818cf8;--hint:#ff7ab8;--wall:#7dd3fc;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15151b;--card:#1f1f28;--text:#f1f1f5;--muted:#9a9aa8;--on:#2ef2e0;--off:#33333f;--accent:#818cf8;--hint:#ff7ab8;--wall:#7dd3fc;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:460px;padding:18px 16px 28px}
+h1{font-size:1.5rem;margin:6px 0 2px;text-align:center}
+h2{margin:6px 0 10px;text-align:center}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 12px;text-align:center}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0}
+.col{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.b{padding:12px;border:0;border-radius:12px;background:var(--card);color:var(--text);font-size:1rem;cursor:pointer;font-family:inherit}
+.b.p{background:var(--accent);color:#fff}
+.b.sm{padding:8px 12px;font-size:.9rem}
+.b:disabled{opacity:.4}
+.avbig{display:flex;justify-content:center;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--on) 50%,transparent))}
+.avbig svg{height:210px;width:auto}
+.story{font-size:.92rem;line-height:1.5;border:2px solid var(--accent);border-radius:20px;padding:14px 16px;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 16%,transparent)}
+.story-title{font-weight:800;text-align:center;font-size:1rem;margin:0 0 10px;color:var(--accent)}
+.opt{margin:8px 0}.opt>span{display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.opt>div{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:2px solid transparent;border-radius:10px;padding:7px 10px;background:var(--off);color:var(--text);cursor:pointer;font-family:inherit}
+.chip.sel{border-color:var(--accent)}
+.sw{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid var(--off)}
+.sw.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:.9rem}
+#cv{display:block;margin:0 auto;background:var(--card);border-radius:12px;touch-action:none;max-width:100%}
+.dpad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;margin-top:14px}
+.dpad button{border:0;border-radius:12px;background:var(--card);color:var(--text);font-size:1.3rem;cursor:pointer;touch-action:manipulation}
+.dpad .u{grid-column:2}
+.modal{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);display:flex;z-index:30;overflow-y:auto;padding:16px}
+.mbox{margin:auto;width:100%;max-width:440px}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.stat{flex:1;background:var(--card);border-radius:12px;padding:8px;text-align:center}
+.stat b{display:block;font-size:1.2rem}.stat span{font-size:.7rem;color:var(--muted);text-transform:uppercase}
+#board{display:grid;gap:8px;background:var(--card);padding:12px;border-radius:16px;touch-action:manipulation}
+.c{aspect-ratio:1;border:0;border-radius:10px;background:var(--off);cursor:pointer;transition:background .15s,transform .1s}
+.c.on{background:var(--on);box-shadow:0 0 14px color-mix(in srgb,var(--on) 60%,transparent)}
+.c:active{transform:scale(.92)}
+.c.hint{outline:3px solid var(--hint);outline-offset:2px}
+.pat{display:flex;align-items:center;gap:10px;margin:10px 0;background:var(--card);border-radius:12px;padding:8px 12px;font-size:.88rem}
+.mini{display:grid;grid-template-columns:repeat(3,10px);gap:2px}.mini i{width:10px;height:10px;border-radius:2px;background:var(--off)}.mini i.on{background:var(--accent)}
+.btns{display:flex;gap:8px}.btns .b{flex:1;padding:10px;font-size:.92rem}
+#pmsg{text-align:center;font-weight:600;margin-top:10px}
+.row{display:flex;justify-content:space-between;font-size:.88rem;padding:6px 0;border-bottom:1px solid var(--off);gap:8px}
+.cp{width:64px;height:38px;border:0;padding:0;background:none;cursor:pointer}
+.col .b small{color:var(--muted);font-size:.78rem}
+.colors{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
+.colors .opt{margin:4px 0}
+.colors .opt>span{font-size:.7rem}
+.cp{width:56px;height:38px;border:0;padding:0;background:none;cursor:pointer}
+body.day-scene:not(.evil){--bg:#eef7ff;--card:#ffffff;--text:#183047;--muted:#60758a;--off:#d8e8f4;--accent:#2878c7;--wall:#2878c7;color-scheme:light}
+body.evil{--bg:#0a0612;--card:#160d22;--text:#efe8f7;--muted:#a79bb8;--off:#2a1d3a;--wall:#b04bff;--accent:#c084fc;--on:#2ef2e0;color-scheme:dark;background:radial-gradient(circle at 50% 0%,#2a0f3d 0,#0a0612 60%)}
+.inp{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--off);background:var(--bg);color:var(--text);font-size:1rem;font-family:inherit}
+.pad{display:flex;justify-content:space-between;align-items:stretch;gap:12px;margin-top:14px}
+.pad>div{display:flex;gap:8px}
+.pad button{border:0;border-radius:14px;background:var(--card);color:var(--text);font-size:1.4rem;min-width:72px;height:64px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit}
+.pad .jump{flex:1;background:var(--accent);color:#fff;font-size:1.1rem}
+#credits{position:static;margin-top:22px;text-align:center;font-size:.7rem;line-height:1.35;color:#800020;font-weight:600;text-shadow:0 0 4px rgba(255,255,255,.65);pointer-events:none;z-index:5}
+main{padding-bottom:28px!important}
+.c{background:var(--poff,#fff);box-shadow:inset 0 0 0 2px rgba(0,0,0,.16)}
+.c.on{background:var(--pon,#7dd3fc);box-shadow:inset 0 0 0 2px rgba(0,0,0,.1),0 0 14px color-mix(in srgb,var(--pon,#7dd3fc) 60%,transparent)}
+#board{--poff:#ffffff;--pon:#7dd3fc}
+body.evil #board{--poff:#2a9d4a;--pon:#ef4444}
+input[type=range]{accent-color:var(--accent)}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pslot{background:var(--off);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pslot svg{height:84px;width:auto}
+.pslot .b{padding:6px 8px;font-size:.78rem;width:100%}
+.pempty{height:84px;display:flex;align-items:center;color:var(--muted);font-size:.8rem}
+:root[data-theme="dark"] #credits,body.evil #credits{color:#fff;text-shadow:0 0 4px rgba(0,0,0,.8)}
+</style>
+</head>
+<body>
+<main>
+
+<section class="scr" id="menu">
+<div class="avbig" id="menuAv"></div>
+<h1>Pavogta žvaigždė 🌟</h1>
+<p class="sub">Bėk, šok per kliūtis, lipk aukštyn iki saulės žvaigždės ir įžiebk ledo užraktus iki Kūčių vidurnakčio.</p>
+<div class="card" id="coinsM" style="font-size:.9rem"></div>
+<div class="card" style="margin-top:10px">
+  <div style="font-weight:700;font-size:.9rem;margin-bottom:8px">🌗 Žaidimo fonas</div>
+  <div class="opt" style="margin:0"><span>Pasirink, kada keisti dienos ir nakties vaizdą</span>
+    <div id="themeChoices">
+      <button class="chip" data-theme-choice="auto">🕒 Pagal laiką</button>
+      <button class="chip" data-theme-choice="day">☀️ Diena</button>
+      <button class="chip" data-theme-choice="night">🌙 Naktis</button>
+    </div>
+  </div>
+  <div class="sub" id="themeNote" style="margin:8px 0 0;text-align:left"></div>
+</div>
+<div class="col">
+<button class="b p" id="bPlay">▶ Žaisti</button>
+<button class="b" id="bRes">🏆 Rezultatai</button>
+<button class="b" id="bSet">⚙️ Nustatymai</button>
+</div>
+
+</section>
+
+<section class="scr" id="avatar" hidden>
+<h2>Susikurk avatarą</h2>
+<div class="avbig" id="avPrev"></div>
+<button class="b p" id="rnd" style="width:100%;margin:12px 0 0">🎲 Random spalvos</button>
+<div class="card"><div style="font-weight:700;font-size:.9rem;margin-bottom:8px" id="presetT"></div><div id="presets" class="presets"></div></div>
+<div class="card">
+<div class="opt"><span>Tavo vardas (pagal jį išsaugomas žaidimas)</span><input class="inp" id="pname" maxlength="16" placeholder="Įveskite vardą" autocomplete="off"></div>
+<div class="sub" id="avErr" style="color:var(--hint);margin:0"></div>
+<div class="opt"><span>Tavo pusė</span><div id="oSd"></div></div>
+<div class="opt"><span>Lytis</span><div id="oG"></div></div>
+<div class="opt"><span>Apranga</span><div id="oF"></div></div>
+<div class="opt"><span>Plaukų stilius</span><div id="oHs"></div></div>
+<div class="opt"><span>Barzda</span><div id="oBr"></div></div>
+<div class="opt"><span>Ūgis</span><div id="oHt"></div></div>
+<div class="opt"><span>Kūno sudėjimas</span><div id="oB"></div></div>
+<div class="opt"><span>Kūno spalva</span><div id="oSk"></div></div>
+<div class="opt"><span>Kepurė</span><div id="oH"></div></div>
+<div class="opt"><span>Daiktas rankoje</span><div id="oIt"></div></div>
+<div class="colors">
+<div class="opt"><span>Paltas</span><div id="oC"></div></div>
+<div class="opt"><span>Šalikas</span><div id="oS"></div></div>
+<div class="opt"><span>Plaukai</span><div id="oR"></div></div>
+
+<div class="opt"><span>Kepurės spalva</span><div id="oHc"></div></div>
+<div class="opt"><span>Kelnės</span><div id="oPn"></div></div>
+<div class="opt"><span>Batai</span><div id="oSh"></div></div>
+<div class="opt"><span>Raišteliai</span><div id="oLc"></div></div>
+<div class="opt"><span>Barzdos spalva</span><div id="oBc"></div></div>
+</div>
+</div>
+<div class="col"><button class="b p" id="avOk">✔ Išsaugoti</button><button class="b" id="avBack">← Atgal</button></div>
+</section>
+
+<section class="scr" id="settings" hidden>
+<h2>⚙️ Nustatymai</h2>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">🎅 Avataras</div><button class="b" id="bAv" style="width:100%">🎅 Keisti avatarą</button></div>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">👥 Paskyros</div><div class="sub" style="text-align:left">Gali turėti kelias paskyras: vieną gerąją, kitą blogąją – kiekviena su savo tikslu ir savo istorija.</div><button class="b" id="bPr" style="width:100%">👥 Žaidėjai / keisti vardą</button></div>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">🔊 Muzika ir garsas</div>
+<div class="opt" style="margin:0"><span id="volL">Garsas: 10</span><input type="range" id="vol" min="0" max="100" step="1" value="10" style="width:100%"><div class="sub" style="text-align:left;margin:8px 0 0">💡 Muzika pradžioje tyli (10). Jei nori, visada gali pasigarsinti šiuo slankikliu.</div></div>
+<div class="col" style="margin-top:8px"><button class="b" id="snd">🔊 Muzika: įjungta (M)</button></div></div>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">🎒 Inventorius</div><div class="sub" id="invCoins" style="text-align:left"></div><div class="col" id="invList" style="margin-top:6px"></div></div>
+<div class="card"><div class="col" style="margin-top:0"><button class="b" id="bShop">🛒 Parduotuvė</button><button class="b" id="bSt">📖 Istorija</button></div></div>
+<div class="card story" id="story" hidden>
+<div class="story-title">🎅 Kalėdų Senelio paskirta užduotis</div>
+<p>🗓️ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso kelrodė žvaigždė – vienintelė, rodžiusi elniams kelią į žmonių namus.</p>
+<p>❄️ Sniege elfai rado ilgus, žalius pėdsakus su aštriais nagais, o ant durų – raštelį:</p>
+<p><i>„Jūsų žvaigždė sudaužyta į šukes ir paslėpta ten, kur niekas nedrįs eiti. Jei iki Kūčių vidurnakčio surinksite visas šukes, galbūt Kalėdos įvyks. – G.“</i></p>
+<p>Prierašas: <i>„Paklauskit Kalėdų Senelio, ką jis padarė prieš 50 metų.“</i> 🎅 Senelis tylėjo ir nusuko akis.</p>
+<p>🦌 Be žvaigždės elniai pasiklystų. Tavo eilė – surink 10 šukių!</p>
+</div>
+<div class="col"><button class="b p" id="setBack">← Atgal</button></div>
+</section>
+
+<section class="scr" id="shop" hidden>
+<h2>🛒 Parduotuvė</h2>
+<p class="sub">Išleisk monetas dangaus fonams žaidime.</p>
+<div class="card" id="shopCoins" style="text-align:center;font-weight:700"></div>
+<div class="col" id="shopList"></div>
+<div class="col"><button class="b p" id="shopBack">← Atgal</button></div>
+</section>
+
+<section class="scr" id="results" hidden>
+<h2>Rezultatai</h2>
+<div class="card" id="res"></div>
+<div class="col"><button class="b" id="clr">Ištrinti šio sunkumo rezultatus</button><button class="b p" id="resBack">← Atgal</button></div>
+</section>
+
+<section class="scr" id="profiles" hidden>
+<h2>Žaidėjai</h2>
+<p class="sub">Kiekvieno vardo žaidimas saugomas atskirai.</p>
+<div class="col" id="plist"></div>
+<div class="col"><button class="b p" id="pNewG">😇 Nauja geroji paskyra</button><button class="b p" id="pNewE">😈 Nauja blogoji paskyra</button><button class="b" id="pBack">← Atgal</button></div>
+</section>
+
+<section class="scr" id="diff" hidden>
+<h2>Pasirink sunkumą</h2>
+<p class="sub" id="dSub"></p>
+<div class="col">
+<button class="b" data-df="e">🟢 Lengvas<br><small>Plačios platformos, mažiau kliūčių · žala 10 HP · +$50 už lygį<br>💡 Užuominos</small><br><small class="ds" data-k="e"></small></button>
+<button class="b" data-df="m">🟡 Vidutinis<br><small>Daugiau kliūčių ir didesni tarpai · žala 20 HP · +$100 už lygį<br>🚫 Užuominų nėra</small><br><small class="ds" data-k="m"></small></button>
+<button class="b" data-df="h">🔴 Sunkiausias<br><small>Siauros platformos, daug spyglių ir kliūčių · žala 25 HP · +$200 už lygį<br>🚫 Užuominų nėra</small><br><small class="ds" data-k="h"></small></button>
+<button class="b" id="dBack">← Atgal</button>
+</div>
+</section>
+
+<section class="scr" id="game" hidden>
+<div class="gh"><button class="b sm" id="gMenu">← Meniu</button><div id="gInfo"></div></div>
+<canvas id="cv"></canvas>
+<button class="b p" id="gift" hidden style="display:block;position:relative;margin:-56px auto 12px;height:44px;touch-action:none"></button>
+<button class="b" id="retry" hidden style="width:100%;margin-top:10px">⏱ Laikas baigėsi – bandyti lygį iš naujo</button>
+<div class="pad">
+<div><button data-k="l" aria-label="Kairėn">◀</button><button data-k="r" aria-label="Dešinėn">▶</button></div>
+<button class="jump" data-k="j">⤒ Šuolis</button>
+</div>
+<p class="sub" style="margin-top:12px">◀ ▶ / A D – bėgti, ↑ / W / tarpas – šokti. Peršok kliūtis, užlipk aukštyn ir pasiek žvaigždę 🌟<br>❤️ +25 HP (100 HP = 5 gyvybės) · 🛡️ skydas leidžia 12 s bėgti per spyglius ir varveklius<br>🧊 Tarpuose tarp pakylų stovi varvekliai – nekrisk ant jų<br>🪨 Grinčas mėto anglis: sudužusi anglis sukelia juodus dūmus ir ekranas kelias sekundes aptemsta<br>🔄 Apversti ženklai: palietus ženklą valdymas kelioms sekundėms apsiverčia (kairė ↔ dešinė)<br>🗝️ Grinčas paslėpė tris rakto dalis: pašok ir surink visas, tada atsidarys vartai į žvaigždę<br>🐾 Plonas ledas lūžta: ženk tik ant žalių Grinčo pėdsakų, o kitas vietas peršok (trumpas paspaudimas – mažas šuolis)<br>📜 Grinčas sumaišė šukes: blankesnė šukė netikra – ji virsta anglimi, bet palieka raštelį apie tai, kas nutiko prieš 50 metų<br>🌨️ Per pūgą ant kelio išauga sniego kauburiai – juos peršok<br>🦇 Olose kelią saugo šikšnosparniai: paimk žibintą 🏮 ir praeik, kol jis dega<br>🌲 Užkerėtos eglės sustingsta į ledą ir šauna adatas – jas peršok<br>⛄ Sniego senis praleis tik teisingai atsakius į klausimą apie Kalėdas<br>🐧 Pamiršti pingvinai puls, kol neatiduosi jiems dovanos – dalies taškų (mygtukas 🎁 arba G)<br>🟢 Žalias rūkas perkelia į lygio pradžią: kol jis blankus, spėk praeiti, o tirštą palauk (su 🛡️ skydu rūkas neveikia)</p>
+</section>
+
+<div id="credits">Žaidimo autorė: Toollkit53<br>Muzika sukurta DI pagalba<br>Žaidimas sukurtas DI pagalba<br>2026 m.</div>
+</main>
+
+<div class="modal" id="storyM" hidden><div class="mbox">
+<div class="card story">
+<div class="story-title">🎅 Kalėdų Senelio paskirta užduotis</div>
+<p>🗓️ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso kelrodė žvaigždė – vienintelė, rodžiusi elniams kelią į žmonių namus.</p>
+<p>❄️ Sniege elfai rado ilgus, žalius pėdsakus su aštriais nagais, o ant durų – raštelį:</p>
+<p><i>„Jūsų žvaigždė sudaužyta į šukes ir paslėpta ten, kur niekas nedrįs eiti. Jei iki Kūčių vidurnakčio surinksite visas šukes, galbūt Kalėdos įvyks. – G.“</i></p>
+<p>Prierašas: <i>„Paklauskit Kalėdų Senelio, ką jis padarė prieš 50 metų.“</i> 🎅 Senelis tylėjo ir nusuko akis.</p>
+<p>🦌 Be žvaigždės elniai pasiklystų.</p>
+<p><b>🎯 Tavo užduotis:</b> surink 10 žvaigždės šukių. Bėk, šok per kliūtis, lipk aukštyn iki žvaigždės 🌟 ir įžiebk ledo užraktą. Grinčas paslėpė tris rakto dalis – be visų trijų vartai į žvaigždę neatsidarys. Ant plono ledo ženk tik žaliais Grinčo pėdsakais. Grinčas sumaišė šukes: blankesnė netikra, o tikroji laukia už vartų. Saugokis pūgos: užpustytus kauburius teks peršokti. Venk žalio rūko – jis sugrąžins į pradžią. Olose šikšnosparnius nubaidys tik žibinto šviesa. Sustingusių eglių ledo adatas peršok. Sniego senis užduos klausimą apie Kalėdas. O Kalėdų Senelio pamiršti pingvinai pareikalaus dovanos. Saugok gyvybes: ❤️ prideda 25 HP, 🛡️ leidžia bėgti per spyglius.</p>
+</div>
+<button class="b p" id="storyGo" style="width:100%">▶ Pradėti kelionę</button>
+<button class="b" id="storyBack" style="width:100%;margin-top:8px">← Atgal</button>
+</div></div>
+
+<div class="modal" id="warn" hidden><div class="mbox" style="text-align:center">
+<h2>⚠️ Paskutinis lygis!</h2>
+<p class="sub" id="warnT"></p>
+<button class="b p" id="warnGo" style="width:100%">Supratau, pradėti</button>
+</div></div>
+
+<div class="modal" id="quiz" hidden><div class="mbox" style="text-align:center">
+<h2>⛄ Sniego senio mįslė</h2>
+<p id="quizQ" style="font-size:1.05rem;font-weight:600"></p>
+<div class="col" id="quizA"></div>
+<p class="sub" style="margin-top:10px">Atsakyk teisingai – kelias atsivers. Suklysi – grįši į lygio pradžią.</p>
+</div></div>
+
+<div class="modal" id="over" hidden><div class="mbox" style="text-align:center">
+<h2>💔 Žaidimas baigtas</h2>
+<p class="sub">Šio sunkumo žaidimą tenka pradėti iš naujo nuo 1 lygio. Monetos ir geriausi rezultatai lieka.</p>
+<button class="b p" id="oRe" style="width:100%">↻ Pradėti iš naujo</button>
+<button class="b" id="oMenu" style="width:100%;margin-top:8px">← Meniu</button>
+</div></div>
+
+<div class="modal" id="pz" hidden><div class="mbox">
+<h2>🧊 Ledo užraktas</h2>
+<p class="sub" id="pSub"></p>
+<div class="bar"><div class="stat"><b id="pm">0</b><span>Ėjimai</span></div><div class="stat"><b id="pp">0</b><span>Optimalu</span></div></div>
+<div id="board"></div>
+<div class="pat"><div class="mini" id="mini"></div><div id="patname"></div></div>
+<div class="btns"><button class="b" id="undo">↶ Atšaukti</button><button class="b" id="hint">💡 Užuomina</button><button class="b" id="reset">Iš naujo</button></div>
+<div id="pmsg"></div>
+<button class="b" id="retryPz" hidden style="width:100%;margin-top:10px">⏱ Laikas baigėsi – bandyti lygį iš naujo</button>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const STORY_G=$("story").innerHTML,STORYM_G=document.querySelector("#storyM .story").innerHTML;
+const STORY_E=`<div class="story-title">😈 Grinčo užduotis</div>
+<p>🗓️ Gruodžio 23-iosios naktį sudaužei kelrodę žvaigždę – vienintelę, rodžiusią elniams kelią į žmonių namus.</p>
+<p>❄️ Šukės pasislėpė ledo užraktuose ir Grinčo olose. Kol elfai miega, tavo tikslas – surinkti jas visas pirmam.</p>
+<p>🔥 Žalioji pusė karštesnė už ledą: paversk visus žalius langelius raudonais, ir užraktas atsiduos.</p>
+<p><b>🎯 Tavo tikslas:</b> surink 10 šukių, pasiimk žvaigždę sau ir atšauk Kalėdas! 😈</p>`;
+const PATS={plus:{n:"Kryžius: langelis ir 4 kaimynai",o:[[0,0],[1,0],[-1,0],[0,1],[0,-1]]},x:{n:"X: langelis ir 4 įstrižainės",o:[[0,0],[1,1],[-1,-1],[1,-1],[-1,1]]},ring:{n:"Žiedas: 8 aplinkiniai langeliai",o:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]}};
+const PZ=[{n:3,p:"plus",k:3},{n:4,p:"plus",k:4},{n:4,p:"x",k:4},{n:5,p:"plus",k:6},{n:5,p:"x",k:6},{n:5,p:"ring",k:5},{n:6,p:"plus",k:8},{n:6,p:"x",k:8},{n:6,p:"ring",k:8},{n:7,p:"plus",k:10}];
+const LOC=["Užšalęs Veidrodžių ežeras","Sniego pūgų slėnis","Užburtas eglių miškas","Kuždančios eglės","Griūvantis ledo tiltas","Skylėtas ledo tiltas","Juodasis užšalęs ežeras","Ledinio kalno šlaitas","Grinčo olos įėjimas","Grinčo ola"];
+let save={unlocked:0,stars:{},best:{},av:null,coins:0,diff:"e",times:{}};
+const NEWSAVE=()=>({unlocked:0,stars:{},best:{},av:null,coins:0,diff:"e",times:{},name:"",d:{},bank:0,spent:0,owned:[],bg:"def",presets:{g:[],e:[]}});
+let store={last:null,p:{}};
+try{const s=JSON.parse(localStorage.getItem("star-profiles"));if(s&&s.p)store=s;else{const o=JSON.parse(localStorage.getItem("lights-v1"));if(o&&o.av){o.name="Žaidėjas";store={last:"Žaidėjas",p:{"Žaidėjas":o}}}}}catch(e){}
+if(store.last&&store.p[store.last])save=Object.assign(save,store.p[store.last]);
+
+/* ---------- DAY / NIGHT THEME ---------- */
+let themeMode="auto";
+try{themeMode=localStorage.getItem("star-theme-mode")||"auto"}catch(e){}
+function isNightNow(){
+  const h=new Date().getHours();
+  return h>=20||h<7;
+}
+function activeNight(){
+  return themeMode==="night"||(themeMode==="auto"&&isNightNow());
+}
+function applyTheme(){
+  const night=activeNight();
+  document.documentElement.dataset.theme=night?"dark":"light";
+  document.body.classList.toggle("day-scene",!night);
+  const choices=$("themeChoices");
+  if(choices)choices.querySelectorAll("[data-theme-choice]").forEach(b=>b.classList.toggle("sel",b.dataset.themeChoice===themeMode));
+  const note=$("themeNote");
+  if(note)note.textContent=themeMode==="auto"
+    ?"Automatiškai: dienos vaizdas 7:00–19:59, nakties – 20:00–6:59."
+    :themeMode==="day"?"Visada rodomas šviesus dienos fonas.":"Visada rodomas tamsus nakties fonas.";
+}
+function setThemeMode(mode){
+  if(!["auto","day","night"].includes(mode))return;
+  themeMode=mode;
+  try{localStorage.setItem("star-theme-mode",mode)}catch(e){}
+  applyTheme();
+}
+function persist(){if(!save.name)return;stash();store.p[save.name]=save;store.last=save.name;try{localStorage.setItem("star-profiles",JSON.stringify(store))}catch(e){}}
+function show(id){document.querySelectorAll(".scr").forEach(e=>e.hidden=e.id!==id)}
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+
+/* ---------- AVATAR ---------- */
+const DEF={g:"f",hat:"santa",coat:"#d62828",scarf:"#ffffff",hair:"#5a3825",ht:"m",b:"n",skin:"#f6d2b0",hatc:"#d62828",pants:"#2b3a67",fit:"d",side:"g",shoes:"#3a2a22",laces:"#ffffff",hs:"s",br:"n",brc:"#5a3825",item:"n"};
+let diff=save.diff||"e";
+const DF={e:{c:i=>Math.min(10,5+i),k:-1,h:99},m:{c:i=>Math.min(14,6+i),k:0,h:0},h:{c:i=>Math.min(18,8+i),k:3,h:0}};
+const DN={e:"lengvas",m:"vidutinis",h:"sunkiausias"};
+function avSVG0(a){
+ if(a.item==="i")a.item="n";
+ const c=a.coat,s=a.scarf,h=a.hair,f=a.g==="f",sk=a.skin||"#f6d2b0";
+ let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 100 154">';
+ if(a.hs==="l")o+=`<path d="M30 28Q27 80 34 88L66 88Q73 80 70 28Z" fill="${h}"/>`;
+ if(a.hs==="m")o+=`<path d="M30 28Q27 60 33 68L67 68Q73 60 70 28Z" fill="${h}"/>`;
+ o+=(f&&a.fit!=="p")?`<rect x="38" y="106" width="8" height="26" fill="${sk}"/><rect x="54" y="106" width="8" height="26" fill="${sk}"/><rect x="34" y="130" width="14" height="8" rx="3" fill="#3a2a22"/><rect x="52" y="130" width="14" height="8" rx="3" fill="#3a2a22"/>`
+  :`<rect x="37" y="104" width="12" height="28" fill="#2b3a67"/><rect x="51" y="104" width="12" height="28" fill="#2b3a67"/><rect x="34" y="130" width="16" height="8" rx="3" fill="#3a2a22"/><rect x="50" y="130" width="16" height="8" rx="3" fill="#3a2a22"/>`;
+ o+=(f&&a.fit!=="p")?`<path d="M32 62L68 62L78 112L22 112Z" fill="${c}"/><rect x="22" y="108" width="56" height="7" rx="3" fill="#fff"/>`
+  :`<rect x="30" y="62" width="40" height="46" rx="8" fill="${c}"/><rect x="30" y="102" width="40" height="7" fill="#fff"/><circle cx="50" cy="78" r="2.2" fill="#fff"/><circle cx="50" cy="90" r="2.2" fill="#fff"/>`;
+ o+=`<rect x="21" y="64" width="10" height="34" rx="5" fill="${c}"/><rect x="69" y="64" width="10" height="34" rx="5" fill="${c}"/><circle cx="26" cy="100" r="5" fill="${sk}"/><circle cx="74" cy="100" r="5" fill="${sk}"/>`;
+ if(a.item==="w")o+=`<path d="M75 99L81 70" stroke="#4a2f1a" stroke-width="3" stroke-linecap="round"/><polygon points="81.5,60 82.9,64.1 87.2,64.1 83.8,66.7 85,70.9 81.5,68.4 78,70.9 79.2,66.7 75.8,64.1 80.1,64.1" fill="#ffd93d" stroke="#f59e0b" stroke-width=".6"/><circle cx="88" cy="58" r="1.3" fill="#ffd93d"/><circle cx="75" cy="58" r="1" fill="#ffd93d"/>`;
+ if(a.item==="s")o+=`<path d="M76 99L82 86" stroke="#9bd8f5" stroke-width="2.5" stroke-linecap="round"/><path d="M82 70v16M75 74l14 8M75 82l14-8" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><circle cx="82" cy="78" r="2" fill="#e0f7ff"/>`;
+ if(a.item==="c")o+=`<ellipse cx="82" cy="90" rx="6" ry="9" fill="#8b5a2b"/><path d="M77 86Q82 89 87 86M76.5 91Q82 94 87.5 91M78 96Q82 98 86 96" stroke="#5c3a1a" stroke-width="1.2" fill="none"/><path d="M82 81L79 76M82 81L85 76" stroke="#2a9d4a" stroke-width="2" stroke-linecap="round"/>`;
+ if(a.item&&a.item!=="n")o+=`<circle cx="75" cy="99" r="5" fill="${sk}"/>`;
+ o+=`<rect x="36" y="54" width="28" height="10" rx="5" fill="${s}"/><rect x="57" y="60" width="8" height="20" rx="3" fill="${s}"/>`;
+ o+=`<circle cx="50" cy="38" r="19" fill="${sk}"/><circle cx="43" cy="38" r="2" fill="#222"/><circle cx="57" cy="38" r="2" fill="#222"/><path d="M44 46q6 5 12 0" stroke="#c0504d" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="39" cy="44" r="3" fill="#ff9aa2" opacity=".5"/><circle cx="61" cy="44" r="3" fill="#ff9aa2" opacity=".5"/>`;
+ const bc=a.brc||"#5a3825";
+ if(a.br==="s")o+=`<path d="M32 40Q34 62 50 64Q66 62 68 40Q62 51 50 51Q38 51 32 40Z" fill="${bc}"/><path d="M41 45Q50 41 59 45Q50 49 41 45Z" fill="${bc}"/>`;
+ if(a.br==="l")o+=`<path d="M30 38Q26 92 50 106Q74 92 70 38Q62 51 50 51Q38 51 30 38Z" fill="${bc}"/><path d="M38 45Q50 38 62 45Q56 51 50 48Q44 51 38 45Z" fill="${bc}"/>`;
+ if(a.hs!=="b")o+=`<path d="M31 36Q30 15 50 15Q70 15 69 36Q62 24 50 24Q38 24 31 36Z" fill="${h}"/>`;
+ if(a.hat==="santa")o+='<path d="M30 26Q30 4 54 6Q66 8 78 22Q66 16 70 26Z" fill="#d62828"/><rect x="28" y="22" width="44" height="9" rx="4.5" fill="#fff"/><circle cx="78" cy="22" r="6" fill="#fff"/>';
+ else if(a.hat==="elf")o+='<path d="M31 26L52 -10L69 26Z" fill="#2a9d4a"/><rect x="29" y="22" width="42" height="8" rx="4" fill="#d62828"/><circle cx="52" cy="-10" r="4.5" fill="#ffd166"/>';
+ else if(a.hat==="antlers")o+='<path d="M36 20L30 2M30 9L23 6M64 20L70 2M70 9L77 6" stroke="#8b5a2b" stroke-width="3.5" stroke-linecap="round" fill="none"/>';
+ return o+"</svg>";
+}
+function avSVG(a){a=Object.assign({},DEF,a);if(a.side==="e"&&!SKE.includes(a.skin))a.skin="#3d7a33";const tr=a.g==="m"||a.fit==="p",lx=tr?[42,58]:[41,59];
+ const laces=lx.map(x=>`<path d="M${x-4} 132.5h8M${x-4} 135.5h8" stroke="${a.laces}" stroke-width="1.4" stroke-linecap="round"/>`).join("");
+ let s=avSVG0(a).replace(/#3a2a22/g,a.shoes).replace(/r="2" fill="#222"/g,a.side==="e"?'r="2.4" fill="#e11d48"':'r="2" fill="#222"').replace(/#2b3a67/g,a.pants).replace('Q66 16 70 26Z" fill="#d62828"','Q66 16 70 26Z" fill="'+a.hatc+'"').replace('fill="#2a9d4a"/><rect x="29"','fill="'+a.hatc+'"/><rect x="29"');
+ const hs=a.ht==="s"?.8:a.ht==="m"?.9:1,bs=a.b==="t"?.82:a.b==="f"?1.3:1;
+ return s.replace('viewBox="0 -12 100 154">','viewBox="0 -12 100 154"><g transform="translate(50 140) scale('+(hs*bs)+' '+hs+') translate(-50 -140)">').replace("</svg>",laces+"</g></svg>");
+}
+const C=a=>a.map(x=>[x,x]);
+const SKG=["#fde7d3","#f6d2b0","#ffdbac","#f3c9a5","#ffe9d9","#fff1b8","#ffd6e7","#d9f1ff"];
+const SKE=["#1f4d1a","#2f6b2a","#3d7a33","#2d4a3a","#3b3b46","#4a3b5c","#5c2a2a","#22303a"];
+const OPT={g:[["f","👩 Moteris"],["m","👨 Vyras"]],hat:[["santa","Kalėdų kepurė"],["elf","Elfo kepurė"],["antlers","Elnio ragai"],["none","Be kepurės"]],ht:[["s","Mažas"],["m","Vidutinis"],["t","Didelis"]],b:[["t","Liesas"],["n","Vidutinis"],["f","Stambus"]],fit:[["d","👗 Suknelė"],["p","👖 Kelnės"]],side:[["g","😇 Gerasis"],["e","😈 Blogasis"]],hs:[["b","Plikas"],["s","Trumpi plaukai"],["m","Vidutinio ilgio"],["l","Ilgi plaukai"]],br:[["n","Be barzdos"],["s","Trumpa barzda"],["l","Ilga barzda"]],item:[["n","Nieko"],["w","Burtų lazdelė"],["s","Snaigė"],["c","Kankorėžis"]]};
+const OID={g:"oG",hat:"oH",ht:"oHt",b:"oB",fit:"oF",side:"oSd",hs:"oHs",br:"oBr",skin:"oSk",item:"oIt"};
+const CK={coat:"oC",scarf:"oS",hair:"oR",hatc:"oHc",pants:"oPn",shoes:"oSh",laces:"oLc",brc:"oBc"};
+let draft,afterAv="menu";
+function renderPresets(){const sd=draft.side==="e"?"e":"g";save.presets=save.presets||{g:[],e:[]};const arr=save.presets[sd]=save.presets[sd]||[];
+ $("presetT").textContent="💾 Išsaugoti avatarai ("+(sd==="e"?"blogoji pusė 😈":"geroji pusė 😇")+") – iki 3";
+ const el=$("presets");el.innerHTML="";
+ for(let i=0;i<3;i++){const pr=arr[i],d=document.createElement("div");d.className="pslot";
+  d.innerHTML=pr?avSVG(pr):'<div class="pempty">Tuščia</div>';
+  const b1=document.createElement("button"),b2=document.createElement("button");
+  b1.className=b2.className="b";b1.textContent="Naudoti";b2.textContent="Išsaugoti čia";b1.disabled=!pr;
+  b1.onclick=()=>{draft=Object.assign({},DEF,pr);drawOpts()};
+  b2.onclick=()=>{arr[i]=Object.assign({},draft);persist();renderPresets()};
+  d.appendChild(b1);d.appendChild(b2);el.appendChild(d)}}
+function drawOpts(){
+ $("avPrev").innerHTML=avSVG(draft);
+ {const pal=draft.side==="e"?SKE:SKG;if(!pal.includes(draft.skin))draft.skin=draft.side==="e"?"#3d7a33":"#f6d2b0";OPT.skin=C(pal)}
+ for(const k in OPT){const el=$(OID[k]);el.innerHTML="";
+  OPT[k].forEach(([v,l])=>{const b=document.createElement("button");const col=k==="skin";
+   b.className="chip"+(col?" sw":"")+(draft[k]===v?" sel":"");
+   if(col){b.style.background=v;b.setAttribute("aria-label",v)}else b.textContent=l;
+   b.onclick=()=>{draft[k]=v;if(k==="hat"){if(v==="santa")draft.hatc="#d62828";if(v==="elf")draft.hatc="#2a9d4a"}if(k==="br"&&v==="l"&&draft.brc==="#5a3825")draft.brc="#ffffff";drawOpts()};el.appendChild(b)})}
+ for(const k in CK){const el=$(CK[k]);el.innerHTML="";const i=document.createElement("input");i.type="color";i.value=draft[k];i.className="cp";i.setAttribute("aria-label",k);i.oninput=()=>{draft[k]=i.value;$("avPrev").innerHTML=avSVG(draft)};el.appendChild(i)}
+ $("oF").parentElement.hidden=draft.g!=="f";$("oPn").parentElement.hidden=(draft.g==="f"&&draft.fit!=="p");document.body.classList.toggle("evil",draft.side==="e");$("oR").parentElement.hidden=draft.hs==="b";$("oBc").parentElement.hidden=draft.br==="n";renderPresets();
+}
+function openAvatar(next){draft=Object.assign({},DEF,save.av||{});afterAv=next;$("pname").value=save.name||"";$("avErr").textContent="";drawOpts();show("avatar")}
+function applySide(){const ev=!!(save.av&&save.av.side==="e");document.body.classList.toggle("evil",ev);$("story").innerHTML=ev?STORY_E:STORY_G;document.querySelector("#storyM .story").innerHTML=ev?STORY_E:STORYM_G;applyTheme()}
+function menu(){applySide();applyTheme();$("menuAv").innerHTML=avSVG(save.av||DEF);$("coinsM").innerHTML=`<div style="font-weight:700;margin-bottom:4px">👤 ${esc(save.name||"Svečias")}</div>`+["e","m","h"].filter(k=>!PREV[k]||done(PREV[k])).map(k=>`<div class="row" style="${k===diff?"font-weight:700":""}"><span>${k===diff?"▶ ":""}${{e:"🟢 Lengvas",m:"🟡 Vidutinis",h:"🔴 Sunkiausias"}[k]}</span><span>${sum(k)}</span></div>`).join("")+`<div class="row" style="border-bottom:0;margin-top:4px"><b>Bendra suma</b><b>$${total()}</b></div>`;show("menu")}
+
+/* ---------- PLATFORMER ---------- */
+const PF={e:{gap:[1,2],w:[5,8],sp:.25,bl:.2},m:{gap:[1,3],w:[4,7],sp:.45,bl:.35},h:{gap:[2,3],w:[4,6],sp:.65,bl:.5}};
+const VW=12,VH=14,HW=.36,HHT=1.35,DMG={e:10,m:20,h:25};
+const COIN={e:50,m:100,h:200},PAR={e:90,m:150,h:240},EXTRA=120;let tElapsed=0,timing=false;
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+let lvl=0,T=30,WW=1,HH=1,lg,plats=[],star={x:0,y:0},pl={x:0,y:0,vx:0,vy:0,face:1,ground:false},cp={x:1.5,y:0},avImg,pzOpen=false;
+/* ▼▼ GRINCH1: KLAMPIOS PUSNYS (1/6) – PRADŽIA ▼▼ */
+const SNOW_P={e:.3,m:.45,h:.6};   // tikimybė, kad platformoje bus pusnis: lengvas / vidutinis / sunkus
+const SLOW=.5;                    // greičio daugiklis pusnyje (0.5 = dvigubai lėčiau)
+let slowNow=false;                // ar žaidėjas šiuo metu klampoja pusnyje
+/* ▲▲ GRINCH1: KLAMPIOS PUSNYS (1/6) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH2: VARVEKLIAI (1/4) – PRADŽIA ▼▼ */
+const ICE_P={e:.2,m:.35,h:.5};   // tikimybė, kad virš platformos kabos varveklis: lengvas / vidutinis / sunkus
+const ICE_FALL=30;               // kritimo pagreitis (didesnis skaičius = greičiau krenta)
+let icicles=[];                  // šio lygio varvekliai
+/* ▲▲ GRINCH2: VARVEKLIAI (1/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH3: ANGLIŲ LIETUS (1/4) – PRADŽIA ▼▼ */
+const COAL_EVERY={e:6,m:4.5,h:3};   // kas kiek sekundžių Grinčas meta anglį: lengvas / vidutinis / sunkus
+const COAL_WIND=.7;                 // kiek sekundžių rodomas Grinčas prieš metimą (įspėjimas)
+const COAL_G=16;                    // anglies kritimo pagreitis
+const DARK_T=3.5;                   // kiek sekundžių ekranas būna aptemęs
+let coals=[],smoke=[],dark=0,coalT=4;
+/* ▲▲ GRINCH3: ANGLIŲ LIETUS (1/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH4: APVERSTI ŽENKLAI (1/5) – PRADŽIA ▼▼ */
+const SIGN_P={e:.25,m:.4,h:.55};   // tikimybė, kad platformoje stovės apverstas ženklas: lengvas / vidutinis / sunkus
+const FLIP_T=4;                    // kiek sekundžių valdymas būna apverstas
+let signs=[],flipT=0,sayTxt="Ai, man skauda!";
+/* ▲▲ GRINCH4: APVERSTI ŽENKLAI (1/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH5: TRYS RAKTO DALYS (1/5) – PRADŽIA ▼▼ */
+let keyParts=[],gate={x:0,y:0,open:0};   // trys rakto dalys ir vartai prieš žvaigždę
+const keyCount=()=>keyParts.filter(k=>k.got).length;
+/* ▲▲ GRINCH5: TRYS RAKTO DALYS (1/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH6: PĖDSAKAI ANT LEDO (1/5) – PRADŽIA ▼▼ */
+// plonas ledas (plytelė 6) lūžta; saugu tik ten, kur yra žali Grinčo pėdsakai
+const ICE_N={e:1,m:2,h:2};        // kiek ledo ruožų lygyje: lengvas / vidutinis / sunkus
+const ICE_GAP={e:1,m:2,h:2};      // didžiausias plono ledo tarpas (plytelėmis)
+const ICE_SAFE={e:2,m:2,h:1};     // mažiausias pėdsakų plotas (plytelėmis)
+const CRACK_T=.1;                 // kiek sekundžių plonas ledas atlaiko
+let ices=[],cracks={},sink=0;
+function mendIce(){for(const key in cracks)if(cracks[key].broken)lg[key]=6;cracks={};sink=0}
+/* ▲▲ GRINCH6: PĖDSAKAI ANT LEDO (1/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH7: SUMAIŠYTOS ŠUKĖS (1/5) – PRADŽIA ▼▼ */
+const TRICK_T=2;               // kiek sekundžių apsimetama, kad lygis baigtas
+const NOTE_T=7;                // kiek sekundžių rodomas raštelis (arti anglies jis lieka)
+const NOTES=[                  // po vieną užuominą kiekvienam lygiui
+ "Prieš 50 metų mažas žalias berniukas parašė laišką Kalėdų Seneliui.",
+ "Laiške jis prašė tik vieno daikto – mažos šviečiančios žvaigždės.",
+ "Berniukas gyveno vienas tamsioje oloje ir naktimis labai bijojo.",
+ "Kažkas pašnibždėjo Seneliui, kad tas berniukas – neklaužada.",
+ "Senelis labai skubėjo ir nepatikrino, ar tai tiesa.",
+ "Kalėdų rytą berniukas po eglute rado tik anglies gabalą.",
+ "Iš tiesų iškrėtė eibę visai kitas vaikas. Senelis sumaišė vardus.",
+ "Senelis sužinojo apie klaidą, bet atsiprašyti taip ir neišdrįso.",
+ "Berniukas metų metus laukė laiško. Jo vardas prasideda raide G.",
+ "Grinčui reikia ne žvaigždės. Jis 50 metų laukia žodžio „atsiprašau“."];
+let fakes=[],note=null,noteT=0,trickT=0;
+/* ▲▲ GRINCH7: SUMAIŠYTOS ŠUKĖS (1/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH8: PŪGA (1/5) – PRADŽIA ▼▼ */
+const CALM_T={e:12,m:10,h:8};    // kiek sekundžių ramu tarp pūgų: lengvas / vidutinis / sunkus
+const STORM_T={e:6,m:7,h:8};     // kiek sekundžių trunka pūga
+const MOUND_P={e:.5,m:.7,h:.9};  // tikimybė, kad tinkamoje vietoje išaugs kauburys
+const MOUND_H=.5,MOUND_W=.3;   // kauburio aukštis ir pusė pločio (plytelėmis)
+let storm=0,stormT=0,mounds=[],spots=[];
+/* ▲▲ GRINCH8: PŪGA (1/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH9: ŽALIAS RŪKAS (1/4) – PRADŽIA ▼▼ */
+const FOG_N={e:1,m:2,h:3};       // kiek rūko vietų lygyje: lengvas / vidutinis / sunkus
+const FOG_OFF={e:5,m:4,h:3};     // kiek sekundžių rūko nėra
+const FOG_WARN=1.2,FOG_ON=3;     // įspėjimas (nepavojingas) ir tiršto rūko trukmė
+let fogs=[];
+function fogState(f){const c=f.t%(FOG_OFF[diff]+FOG_WARN+FOG_ON)-FOG_OFF[diff];return c<0?0:c<FOG_WARN?1:2}
+/* ▲▲ GRINCH9: ŽALIAS RŪKAS (1/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH10: ŠIKŠNOSPARNIAI (1/6) – PRADŽIA ▼▼ */
+const LAMP_T={e:5,m:4,h:3};     // kiek sekundžių dega žibintas: lengvas / vidutinis / sunkus
+let cave=null,lamp=0;            // olos ruožas su šikšnosparniais ir likęs šviesos laikas
+/* ▲▲ GRINCH10: ŠIKŠNOSPARNIAI (1/6) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH11: LEDO KERAI (1/4) – PRADŽIA ▼▼ */
+const TREE_N={e:1,m:2,h:3};     // kiek užkerėtų eglių lygyje: lengvas / vidutinis / sunkus
+const FREEZE_T=.8;               // per tiek sekundžių eglė sustingsta (įspėjimas)
+const TREE_WAIT={e:4,m:3.2,h:2.5};  // kas kiek sekundžių eglė gali šauti vėl
+const NEEDLE_V=6,NEEDLE_R=4;     // adatos greitis ir nuotolis (plytelėmis)
+let trees=[],needles=[];
+function calmTrees(){needles=[];for(const t of trees){t.f=0;t.wait=Math.max(t.wait,2)}}
+/* ▲▲ GRINCH11: LEDO KERAI (1/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH12: SARGAS SU MĮSLE (1/4) – PRADŽIA ▼▼ */
+const QUIZ=[   // [klausimas, teisingas atsakymas, neteisingas, neteisingas]
+ ["Kiek patiekalų tradiciškai dedama ant Kūčių stalo?","12","7","9"],
+ ["Kurią dieną švenčiamos Kūčios?","Gruodžio 24 d.","Gruodžio 23 d.","Gruodžio 26 d."],
+ ["Kas, pasak Biblijos, parodė išminčiams kelią pas Jėzų?","Žvaigždė","Mėnulis","Vaivorykštė"],
+ ["Kokie gyvūnai traukia Kalėdų Senelio roges?","Elniai","Arkliai","Šunys"],
+ ["Kuriame mieste gimė Jėzus?","Betliejuje","Romoje","Nazarete"],
+ ["Kas per Kūčias tradiciškai dedama po staltiese?","Šienas","Samanos","Eglių šakos"],
+ ["Su kuo tradiciškai valgomi kūčiukai?","Su aguonų pienu","Su grietine","Su uogiene"],
+ ["Ko tradiciškai nevalgoma per Kūčias?","Mėsos","Žuvies","Grybų"],
+ ["Kaip vadinamas laikotarpis prieš Kalėdas?","Adventas","Gavėnia","Užgavėnės"],
+ ["Kurioje šalyje yra Rovaniemis – Kalėdų Senelio miestas?","Suomijoje","Norvegijoje","Švedijoje"],
+ ["Kiek išminčių paprastai vaizduojama prie Jėzaus prakartėlės?","Trys","Du","Septyni"],
+ ["Kurią dieną švenčiama pirmoji Kalėdų diena?","Gruodžio 25 d.","Gruodžio 24 d.","Sausio 1 d."]];
+let guard=null,quizN=0;
+/* ▲▲ GRINCH12: SARGAS SU MĮSLE (1/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH13: PIKTI PINGVINAI (1/4) – PRADŽIA ▼▼ */
+const PENG_N={e:2,m:3,h:3};          // kiek pingvinų gaujoje: lengvas / vidutinis / sunkus
+const PENG_GIFT={e:.1,m:.2,h:.3};     // kokią taškų dalį reikia atiduoti
+let flock=null;                       // state: 0 laukia, 1 puola, 2 gavo dovaną
+const giftCost=()=>Math.ceil(total()*PENG_GIFT[diff]);
+function giveGift(){
+ if(!flock||flock.state!==1||pzOpen)return;
+ const c=giftCost();save.spent=(save.spent||0)+c;persist();flock.state=2;
+ sayTxt=c?"🎁 Atidaviau $"+c+". Linksmų Kalėdų!":"Atsiprašiau – taškų dar neturiu!";sayT=2.4;jingle();
+ $("gInfo").textContent="📍 "+LOC[lvl]+" · šukė "+(lvl+1)+"/10 · $"+total();
+}
+/* ▲▲ GRINCH13: PIKTI PINGVINAI (1/4) – PABAIGA ▲▲ */
+let hp=100,shieldT=0,items=[],keys={l:0,r:0,j:0},coy=0,jbuf=0,jprev=0,raf=0,lastT=0,snow=[],flash=0,sayT=0;
+function genLevel(i){
+ const r=rng(i*7919+101+diff.charCodeAt(0)),Q=PF[diff],ri=(a,b)=>a+Math.floor(r()*(b-a+1)),n=7+i,target=3;
+ HH=15+i;let y=HH-2,k=0;
+ plats=[{x:0,y:y,w:6}];let end=6;
+ while((k<n||y>target+1)&&k<70){
+  const gap=ri(Q.gap[0],Q.gap[1]),w=ri(Q.w[0],Q.w[1]);
+  let dy=y>target+1?-[0,1,1,2][ri(0,3)]:ri(-1,1);
+  if(k<n&&k%4===3&&r()<.5&&y<HH-4)dy=ri(1,2);
+  y=Math.max(target,Math.min(HH-2,y+dy));
+  plats.push({x:end+gap,y:y,w:w});end+=gap+w;k++;
+ }
+/* ▼▼ GRINCH6: PĖDSAKAI ANT LEDO (2/5) – PRADŽIA ▼▼ */
+ ices=[];cracks={};sink=0;
+ {const ri6=rng(i*211+17+diff.charCodeAt(0)),ra=(a,b)=>a+Math.floor(ri6()*(b-a+1));
+  for(const f of[.35,.65].slice(0,ICE_N[diff])){
+   const idx=Math.round(plats.length*f),p=plats[idx],parts=[];   // šios platformos nesutampa su rakto dalių platformomis
+   for(let q=0;q<5;q++)parts.push(q%2?ra(ICE_SAFE[diff],2):ra(1,ICE_GAP[diff]));   // tarpas, pėdsakai, tarpas, pėdsakai, tarpas
+   const w=4+parts.reduce((a,b)=>a+b,0),grow=w-p.w;              // po 2 tvirtas plyteles abiejuose galuose
+   p.w=w;end+=grow;for(let k=idx+1;k<plats.length;k++)plats[k].x+=grow;
+   ices.push({p:p,parts:parts});
+  }}
+/* ▲▲ GRINCH6: PĖDSAKAI ANT LEDO (2/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH10: ŠIKŠNOSPARNIAI (2/6) – PRADŽIA ▼▼ */
+ cave=null;lamp=0;
+ {const r10=rng(i*431+67+diff.charCodeAt(0)),n=plats.length,used=[.2,.5,.8].map(f=>Math.round(n*f)),free=[];
+  for(let k=1;k<n-2;k++)if(!used.includes(k)&&!ices.some(ic=>ic.p===plats[k]))free.push(k);   // ne ant rakto dalies ir ne ant ledo
+  const idx=free[Math.floor(r10()*free.length)],p=plats[idx],grow=10-p.w;
+  p.w=10;end+=grow;for(let k=idx+1;k<n;k++)plats[k].x+=grow;
+  cave={p:p};
+ }
+/* ▲▲ GRINCH10: ŠIKŠNOSPARNIAI (2/6) – PABAIGA ▲▲ */
+ {const L=plats[plats.length-1];if(L.w<10){end+=10-L.w;L.w=10}}   // GRINCH5: paskutinėje platformoje turi tilpti vartai
+ WW=end+4;lg=new Uint8Array(WW*HH);
+ plats.forEach((p,idx)=>{
+  for(let x=p.x;x<p.x+p.w;x++)lg[p.y*WW+x]=1;
+  if(idx>0&&idx<plats.length-1&&p.w>=5){
+   const c=p.x+ri(2,p.w-3);
+   if(r()<Q.sp)lg[(p.y-1)*WW+c]=2;
+   else if(r()<Q.bl)lg[(p.y-1)*WW+c]=4;
+  }
+ });
+ {const lowY=Math.max(...plats.map(q=>q.y));
+  for(let k=1;k<plats.length;k++){const A=plats[k-1],B=plats[k];for(let x=A.x+A.w;x<B.x;x++)if(lg[lowY*WW+x]===0)lg[lowY*WW+x]=2}}
+ const L=plats[plats.length-1];star={x:L.x+L.w/2,y:L.y-1.2};
+ const r2=rng(i*131+7+diff.charCodeAt(0)),hpb=diff==="e"?.35:diff==="m"?.25:.15,np=plats.length;
+ const sIdx=Math.max(1,Math.floor(np*.4)),hIdx=Math.max(1,Math.min(np-2,Math.floor(np*.7)));items=[];
+ for(let k=1;k<np-1;k++){const p=plats[k];let t=null;
+  if(k===sIdx)t="s";else if(k===hIdx)t="h";else if(r2()<hpb)t="h";else if(r2()<.12)t="s";
+  if(t)items.push({t:t,x:p.x+p.w/2,y:p.y-1.0,got:0})}
+/* ▼▼ GRINCH5: TRYS RAKTO DALYS (2/5) – PRADŽIA ▼▼ */
+ gate={x:L.x+6,y:L.y,open:0};guard={x:L.x+3,y:L.y,done:0,go:0};quizN=Math.floor(Math.random()*QUIZ.length);star.x=L.x+L.w-1.5;          // žvaigždė – už vartų
+ keyParts=[.2,.5,.8].map((f,n)=>{                          // dalys tolygiai išdėstytos per visą lygį
+  const p=plats[Math.max(1,Math.min(np-2,Math.round(np*f)))];
+  return {n:n,x:p.x+1.2,y:p.y-2.4,got:0};                  // kabo aukštai – reikia pašokti
+ });
+/* ▲▲ GRINCH5: TRYS RAKTO DALYS (2/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH2: VARVEKLIAI (2/4) – PRADŽIA ▼▼ */
+ const r4=rng(i*91+11+diff.charCodeAt(0));            // atskiras generatorius – nekeičia kitų lygio elementų
+ icicles=[];
+ for(let k=2;k<np-1;k++){                             // ne pirmos dvi ir ne paskutinė platforma
+  const p=plats[k];
+  if(p.w<4||p.y<6||r4()>=ICE_P[diff])continue;
+  icicles.push({
+   x:p.x+1.5+r4()*(p.w-3),                            // virš platformos
+   y:p.y-5, y0:p.y-5,                                 // uola kabo 5 plyteles virš platformos
+   len:1.1, s:0, t:0, vy:0
+  });
+ }
+/* ▲▲ GRINCH2: VARVEKLIAI (2/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH1: KLAMPIOS PUSNYS (2/6) – PRADŽIA ▼▼ */
+const rs=rng(i*57+3+diff.charCodeAt(0));            // atskiras generatorius – nekeičia kitų lygio elementų
+ for(let k=0;k<np-1;k++){                            // visos platformos, išskyrus paskutinę (su žvaigžde)
+  const p=plats[k];
+  if(p.w<4||rs()>=SNOW_P[diff])continue;
+  const len=2+Math.floor(rs()*2),                    // pusnies ilgis: 2–3 plytelės
+        c0=p.x+2+Math.floor(rs()*Math.max(1,p.w-len-2));
+  for(let x=c0;x<c0+len&&x<p.x+p.w-1;x++)
+   if(lg[(p.y-1)*WW+x]===0)lg[(p.y-1)*WW+x]=3;       // 3 = klampi pusnis (tik laisvose vietose)
+ }
+/* ▲▲ GRINCH1: KLAMPIOS PUSNYS (2/6) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH4: APVERSTI ŽENKLAI (2/5) – PRADŽIA ▼▼ */
+ const r5=rng(i*173+29+diff.charCodeAt(0));          // atskiras generatorius – nekeičia kitų lygio elementų
+ signs=[];
+ for(let k=1;k<np-1;k++){                            // ne pirma ir ne paskutinė platforma
+  const p=plats[k];
+  if(p.w<5||r5()>=SIGN_P[diff])continue;
+  const x=p.x+1+Math.floor(r5()*(p.w-2));
+  if(lg[(p.y-1)*WW+x]!==0||items.some(it=>Math.abs(it.x-(x+.5))<1))continue;   // ne ant pusnies, spyglio ar daikto
+  signs.push({x:x+.5,y:p.y,used:0});
+ }
+/* ▲▲ GRINCH4: APVERSTI ŽENKLAI (2/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH6: PĖDSAKAI ANT LEDO (3/5) – PRADŽIA ▼▼ */
+ for(const ic of ices){const p=ic.p;
+  for(let x=p.x;x<p.x+p.w;x++)lg[(p.y-1)*WW+x]=0;                        // ant ledo nėra kitų kliūčių
+  signs=signs.filter(q=>q.x<p.x||q.x>p.x+p.w);
+  icicles=icicles.filter(q=>q.x<p.x||q.x>p.x+p.w);
+  let x=p.x+2;ic.prints=[];
+  ic.parts.forEach((len,q)=>{for(let n=0;n<len;n++,x++){if(q%2)ic.prints.push(x);else lg[p.y*WW+x]=6}});
+ }
+/* ▲▲ GRINCH6: PĖDSAKAI ANT LEDO (3/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH10: ŠIKŠNOSPARNIAI (3/6) – PRADŽIA ▼▼ */
+ {const p=cave.p;
+  for(let x=p.x;x<p.x+p.w;x++)lg[(p.y-1)*WW+x]=0;                       // oloje kitų kliūčių nėra
+  signs=signs.filter(q=>q.x<p.x||q.x>p.x+p.w);
+  icicles=icicles.filter(q=>q.x<p.x||q.x>p.x+p.w);
+  cave.x0=p.x+3;cave.x1=p.x+p.w-3;                                      // čia skraido šikšnosparniai
+  cave.lamps=[p.x+1.7,p.x+p.w-1.7];                                     // žibintas abiejose pusėse
+ }
+/* ▲▲ GRINCH10: ŠIKŠNOSPARNIAI (3/6) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH7: SUMAIŠYTOS ŠUKĖS (2/5) – PRADŽIA ▼▼ */
+ {const p=plats[plats.length-2];fakes=[];note=null;noteT=0;trickT=0;   // viena netikra šukė – prieš paskutinę platformą
+  lg[(p.y-1)*WW+p.x+p.w-2]=0;                                        // šalia šukės nėra kliūties
+  fakes.push({x:p.x+p.w-1.2,y:p.y,coal:0});
+ }
+/* ▲▲ GRINCH7: SUMAIŠYTOS ŠUKĖS (2/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH8: PŪGA (2/5) – PRADŽIA ▼▼ */
+ spots=[];mounds=[];storm=0;stormT=CALM_T[diff]/2;          // pirma pūga ateina greičiau
+ for(let k=1;k<plats.length-1;k++){const p=plats[k];if(ices.some(ic=>ic.p===p)||p===cave.p)continue;
+  for(let c=p.x+2;c<=p.x+p.w-2;c++){
+   const at=q=>lg[(p.y-1)*WW+q];
+   if(at(c)!==0||[c-1,c+1].some(q=>at(q)===4)||(at(c-1)===2&&at(c+1)===2))continue;   // ne ant spyglio, ne prie dėžės
+   if([...items,...signs,...fakes].some(o=>Math.abs(o.x-(c+.5))<.9&&Math.abs(o.y-p.y)<1.5))continue;
+   spots.push({x:c+.5,y:p.y});c+=2;                          // tarp kauburių paliekama vietos nusileisti
+  }
+ }
+/* ▲▲ GRINCH8: PŪGA (2/5) – PABAIGA ▲▲ */
+ if(spots.length<3)spots.push({x:4.5,y:plats[0].y});   // GRINCH10: kad pūga visada turėtų bent vieną vietą
+/* ▼▼ GRINCH9: ŽALIAS RŪKAS (2/4) – PRADŽIA ▼▼ */
+ {const r9=rng(i*389+53+diff.charCodeAt(0)),free=[];fogs=[];
+  for(let k=1;k<plats.length-1;k++)if(plats[k].w>=4&&!ices.some(ic=>ic.p===plats[k])&&plats[k]!==cave.p)free.push(plats[k]);
+  while(fogs.length<FOG_N[diff]&&free.length){const p=free.splice(Math.floor(r9()*free.length),1)[0];
+   fogs.push({x:p.x+2.5+r9()*(p.w-4),y:p.y,t:r9()*FOG_OFF[diff]})}       // platformos pradžia lieka laisva
+ }
+/* ▲▲ GRINCH9: ŽALIAS RŪKAS (2/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH11: LEDO KERAI (2/4) – PRADŽIA ▼▼ */
+ {const r11=rng(i*503+71+diff.charCodeAt(0)),free=[];trees=[];needles=[];
+  for(let k=1;k<plats.length-1;k++){const p=plats[k];
+   if(p.w>=4&&p!==cave.p&&!ices.some(ic=>ic.p===p)&&!fogs.some(f=>f.y===p.y&&f.x>p.x&&f.x<p.x+p.w))free.push(p)}
+  while(trees.length<TREE_N[diff]&&free.length){const p=free.splice(Math.floor(r11()*free.length),1)[0];
+   trees.push({x:p.x+2.5+Math.floor(r11()*(p.w-3)),y:p.y,f:0,wait:0})}
+ }
+/* ▲▲ GRINCH11: LEDO KERAI (2/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH13: PIKTI PINGVINAI (2/4) – PRADŽIA ▼▼ */
+ {const r13=rng(i*607+83+diff.charCodeAt(0)),free=plats.slice(2,-1).filter(p=>p!==cave.p&&!ices.some(ic=>ic.p===p));
+  const p=free[Math.floor(r13()*free.length)];
+  flock={x:p.x+p.w/2,state:0,peck:0,list:Array.from({length:PENG_N[diff]},(_,n)=>({x:p.x+p.w-.6-n*.7,y:p.y,v:5.8-n*.5}))};
+ }
+/* ▲▲ GRINCH13: PIKTI PINGVINAI (2/4) – PABAIGA ▲▲ */
+}
+function tile(x,y){if(x<0||x>=WW)return 4;if(y<0||y>=HH)return 0;return lg[y*WW+x]}
+/* ▼▼ GRINCH1: KLAMPIOS PUSNYS (3/6) – PRADŽIA ▼▼ */
+function inSnow(){
+ const ty=Math.floor(pl.y-1e-3);                     // eilutė, kurioje stovi kojos
+ if(pl.y<ty+.55)return false;                        // kojos aukščiau už kauburį (peršoko) – nelėtina
+ for(let tx=Math.floor(pl.x-HW+.05);tx<=Math.floor(pl.x+HW-.05);tx++)
+  if(tile(tx,ty)===3)return true;
+ return false;
+}
+/* ▲▲ GRINCH1: KLAMPIOS PUSNYS (3/6) – PABAIGA ▲▲ */
+function gameOver(){pzOpen=true;timing=false;save.unlocked=0;save.hp=100;persist();$("over").hidden=false}
+function die(){if(lvl===9)gameOver();else{save.hp=100;persist();startMaze(lvl)}}
+function hurt(){hp-=DMG[diff];if(hp<=0){hp=0;die();return}mendIce();lamp=0;calmTrees();flash=.5;sayT=1.8;sayTxt="Ai, man skauda!";pl.x=cp.x;pl.y=cp.y;pl.vx=0;pl.vy=0;try{if(ac&&musicOn)tone(180,ac.currentTime,.25,"sawtooth",.05)}catch(e){}}
+function update(dt){
+ if(sink>0){sink-=dt;pl.y+=3*dt;                          // GRINCH6: skęsta eketėje
+  if(sink<=0){mendIce();hurt();if(hp>0&&!pzOpen){sayTxt="Brr! Ledas lūžo!";sayT=1.8}}
+  return}
+ if(trickT>0){trickT-=dt;                                  // GRINCH7: „lygis baigtas“ – žaidimas trumpam sustoja
+  if(trickT<=0)try{if(ac&&musicOn)tone(150,ac.currentTime,.4,"sawtooth",.06)}catch(e){}
+  return}
+ /* ▼▼ GRINCH4: APVERSTI ŽENKLAI (3/5) – PRADŽIA ▼▼ */
+ flipT=Math.max(0,flipT-dt);
+ for(const sg of signs)if(!sg.used&&Math.abs(pl.x-sg.x)<.6&&Math.abs(pl.y-sg.y)<1){sg.used=1;flipT=FLIP_T;sayTxt="Ups! Valdymas apverstas!";sayT=1.8;jingle()}
+ const ax=((keys.r?1:0)-(keys.l?1:0))*(flipT>0?-1:1);   // apverstas valdymas: kairė ↔ dešinė
+ /* ▲▲ GRINCH4: APVERSTI ŽENKLAI (3/5) – PABAIGA ▲▲ */
+ /* ▼▼ GRINCH1: KLAMPIOS PUSNYS (4/6) – PRADŽIA ▼▼ */
+slowNow=inSnow();
+ pl.vx=ax*(slowNow?5*SLOW:5);if(ax)pl.face=ax;       // pusnyje – dvigubai lėčiau
+/* ▲▲ GRINCH1: KLAMPIOS PUSNYS (4/6) – PABAIGA ▲▲ */
+ if(keys.j&&!jprev)jbuf=.12;jprev=keys.j;
+ jbuf=Math.max(0,jbuf-dt);coy=pl.ground?.1:Math.max(0,coy-dt);
+ if(jbuf>0&&coy>0){pl.vy=-15.5;jbuf=0;coy=0;pl.ground=false;blip()}
+ if(!keys.j&&pl.vy<-6)pl.vy=-6;
+ pl.vy=Math.min(pl.vy+38*dt,22);
+ pl.x=Math.max(HW,Math.min(WW-HW,pl.x+pl.vx*dt));
+/* ▼▼ GRINCH13: PIKTI PINGVINAI (3/4) – PRADŽIA ▼▼ */
+ if(flock){flock.peck=Math.max(0,flock.peck-dt);
+  if(flock.state===0&&flock.list.some(q=>Math.abs(pl.x-q.x)<3&&Math.abs(pl.y-q.y)<3)){flock.state=1;flock.peck=1.5;sayTxt="Pingvinai pyksta! Jiems reikia dovanos!";sayT=2.2}
+  if(flock.state===1){
+   for(const q of flock.list){const dx=pl.x-q.x,dy=pl.y-q.y;q.x+=Math.sign(dx)*Math.min(Math.abs(dx),q.v*dt);q.y+=Math.sign(dy)*Math.min(Math.abs(dy),7*dt)}
+   if(flock.peck<=0&&shieldT<=0&&flock.list.some(q=>Math.abs(pl.x-q.x)<.6&&Math.abs(pl.y-q.y)<.8)){
+    flock.peck=1.6;hp-=DMG[diff]/2;flash=.5;sayTxt="Au! Pingvinas įkando!";sayT=1.2;
+    try{if(ac&&musicOn)tone(320,ac.currentTime,.15,"square",.05)}catch(e){}
+    if(hp<=0){hp=0;die();return}}}}
+/* ▲▲ GRINCH13: PIKTI PINGVINAI (3/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH12: SARGAS SU MĮSLE (2/4) – PRADŽIA ▼▼ */
+ if(guard){if(guard.done)guard.go=Math.min(1,guard.go+dt);
+  else if(pl.x<guard.x&&pl.x+HW>guard.x-.45){pl.x=guard.x-.45-HW;askQuiz();return}}   // neatsakius nepraleidžia
+/* ▲▲ GRINCH12: SARGAS SU MĮSLE (2/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH11: LEDO KERAI (3/4) – PRADŽIA ▼▼ */
+ for(const tr of trees){tr.wait=Math.max(0,tr.wait-dt);
+  if(tr.f>0){tr.f-=dt;if(tr.f<=0){tr.f=0;tr.wait=TREE_WAIT[diff];                // sustingo – paleidžia adatas
+    for(const d of[-1,1])needles.push({x:tr.x,y:tr.y-.4,d:d,left:NEEDLE_R});
+    try{if(ac&&musicOn)tone(1800,ac.currentTime,.1,"square",.03)}catch(e){}}}
+  else if(tr.wait<=0&&Math.abs(pl.x-tr.x)<3.2&&Math.abs(pl.y-tr.y)<3)tr.f=FREEZE_T}
+ for(const n of needles){const step=NEEDLE_V*dt;n.x+=n.d*step;n.left-=step;
+  if(shieldT<=0&&Math.abs(n.x-pl.x)<HW+.2&&n.y>pl.y-HHT&&n.y<pl.y){hurt();if(hp>0&&!pzOpen){sayTxt="Au! Ledo adata!";sayT=1.6}return}}
+ needles=needles.filter(n=>n.left>0);
+/* ▲▲ GRINCH11: LEDO KERAI (3/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH10: ŠIKŠNOSPARNIAI (4/6) – PRADŽIA ▼▼ */
+ {const p=cave.p;lamp=Math.max(0,lamp-dt);
+  if(Math.abs(pl.y-p.y)<.6&&cave.lamps.some(x=>Math.abs(pl.x-x)<.5)){if(lamp<=0){sayTxt="Žibintas dega!";sayT=1.2;jingle()}lamp=LAMP_T[diff]}
+  if(lamp<=0&&pl.x+HW>cave.x0&&pl.x-HW<cave.x1&&pl.y<p.y+.6){          // be šviesos nepraleidžia (ir skydas nepadeda)
+   const side=pl.x<(cave.x0+cave.x1)/2?p.x+.9:p.x+p.w-.9;cp={x:side,y:p.y};
+   hurt();if(hp>0&&!pzOpen){sayTxt="Šikšnosparniai! Reikia žibinto!";sayT=2}return}}
+/* ▲▲ GRINCH10: ŠIKŠNOSPARNIAI (4/6) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH9: ŽALIAS RŪKAS (3/4) – PRADŽIA ▼▼ */
+ for(const f of fogs){f.t+=dt;
+  if(shieldT<=0&&fogState(f)===2&&Math.abs(pl.x-f.x)<HW+.6&&pl.y>f.y-1.1&&pl.y-HHT<f.y){   // pateko į rūką → į lygio pradžią
+   pl.x=1.5;pl.y=plats[0].y;pl.vx=0;pl.vy=0;pl.face=1;cp={x:pl.x,y:pl.y};flipT=0;sayTxt="Žalias rūkas! Vėl pradžioje!";sayT=2.2;
+   try{if(ac&&musicOn)tone(240,ac.currentTime,.35,"sawtooth",.05)}catch(e){}
+   return}}
+/* ▲▲ GRINCH9: ŽALIAS RŪKAS (3/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH8: PŪGA (3/5) – PRADŽIA ▼▼ */
+ stormT-=dt;
+ if(stormT<=0){storm=1-storm;stormT=storm?STORM_T[diff]:CALM_T[diff];
+  if(storm)mounds=spots.filter(o=>Math.random()<MOUND_P[diff]&&Math.abs(o.x-pl.x)>2).map(o=>({x:o.x,y:o.y,g:0}))}   // ne ant žaidėjo
+ for(const m of mounds){m.g=Math.max(0,Math.min(1,m.g+(storm?dt:-dt)*1.5));       // išauga ir ištirpsta
+  const top=m.y-MOUND_H*m.g,d=pl.x-m.x;
+  if(m.g>.5&&Math.abs(d)<HW+MOUND_W&&pl.y>top+.05&&pl.y<=m.y+.05)pl.x=m.x+(d<0?-1:1)*(HW+MOUND_W);}   // neperšokus – nepraleidžia
+ if(!storm)mounds=mounds.filter(m=>m.g>0);
+/* ▲▲ GRINCH8: PŪGA (3/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH5: TRYS RAKTO DALYS (3/5) – PRADŽIA ▼▼ */
+ for(const kp of keyParts)if(!kp.got&&Math.abs(pl.x-kp.x)<.7&&Math.abs(pl.y-.65-kp.y)<.9){
+  kp.got=1;const c=keyCount();sayTxt=c<3?"Rakto dalis "+c+"/3!":"Raktas surinktas! Vartai atsidarė!";sayT=1.8;jingle()}
+ if(keyCount()===3)gate.open=Math.min(1,gate.open+dt*1.5);
+ else if(pl.x+HW>gate.x){                                   // užrakinti vartai nepraleidžia (ir peršokti negalima)
+  pl.x=gate.x-HW-1e-3;
+  if(sayT<=0){const m=3-keyCount();sayTxt="Užrakinta! Trūksta dalių: "+m;sayT=1.8}
+ }
+/* ▲▲ GRINCH5: TRYS RAKTO DALYS (3/5) – PABAIGA ▲▲ */
+ let l=Math.floor(pl.x-HW),r=Math.floor(pl.x+HW-1e-4),t=Math.floor(pl.y-HHT+1e-3),b=Math.floor(pl.y-1e-3);
+ for(let ty=t;ty<=b;ty++)for(let tx=l;tx<=r;tx++)if(tile(tx,ty)===4){if(pl.vx>0)pl.x=tx-HW-1e-3;else if(pl.vx<0)pl.x=tx+1+HW+1e-3}
+ const prev=pl.y;pl.y+=pl.vy*dt;pl.ground=false;
+ l=Math.floor(pl.x-HW);r=Math.floor(pl.x+HW-1e-4);
+ if(pl.vy>=0){const ty=Math.floor(pl.y);for(let tx=l;tx<=r;tx++){const k=tile(tx,ty);if((k===1||k===4||k===6)&&prev<=ty+1e-3){pl.y=ty;pl.vy=0;pl.ground=true;break}}}
+ else{const ty=Math.floor(pl.y-HHT);for(let tx=l;tx<=r;tx++)if(tile(tx,ty)===4){pl.y=ty+1+HHT;pl.vy=0;break}}
+/* ▼▼ GRINCH8: PŪGA (4/5) – PRADŽIA ▼▼ */
+ for(const m of mounds){const top=m.y-MOUND_H*m.g;
+  if(m.g>.5&&pl.vy>=0&&Math.abs(pl.x-m.x)<HW+MOUND_W-.02&&prev<=top+.05&&pl.y>=top){pl.y=top;pl.vy=0;pl.ground=true}}
+/* ▲▲ GRINCH8: PŪGA (4/5) – PABAIGA ▲▲ */
+ if(pl.ground&&!mounds.some(m=>Math.abs(pl.x-m.x)<HW+MOUND_W)){const p=plats.find(q=>q.y===Math.round(pl.y)&&Math.floor(pl.x)>=q.x&&Math.floor(pl.x)<q.x+q.w);if(p)cp={x:p.x+.9,y:p.y}}
+/* ▼▼ GRINCH6: PĖDSAKAI ANT LEDO (4/5) – PRADŽIA ▼▼ */
+ if(pl.ground){const tx=Math.floor(pl.x),ty=Math.round(pl.y),key=ty*WW+tx;   // tikrinamas pėdų vidurys
+  if(tile(tx,ty)===6){const cr=cracks[key]=cracks[key]||{x:tx,y:ty,t:0,broken:0};cr.t+=dt;
+   if(cr.t>=CRACK_T){cr.broken=1;lg[key]=0;sink=.35;pl.x=tx+.5;try{if(ac&&musicOn)tone(1400,ac.currentTime,.12,"square",.03)}catch(e){}}}}
+
+/* ▲▲ GRINCH6: PĖDSAKAI ANT LEDO (4/5) – PABAIGA ▲▲ */
+ const l2=Math.floor(pl.x-HW+.08),r2=Math.floor(pl.x+HW-.08),t2=Math.floor(pl.y-HHT),b2=Math.floor(pl.y-1e-3);
+ shieldT=Math.max(0,shieldT-dt);
+/* ▼▼ GRINCH7: SUMAIŠYTOS ŠUKĖS (3/5) – PRADŽIA ▼▼ */
+ noteT=Math.max(0,noteT-dt);
+ for(const f of fakes){
+  if(!f.coal&&Math.abs(pl.x-f.x)<.8&&Math.abs(pl.y-.65-(f.y-1.2))<1.1){f.coal=1;note=f;noteT=NOTE_T;trickT=TRICK_T;sayT=0;jingle();
+   }
+  else if(f.coal&&Math.abs(pl.x-f.x)<1.5&&Math.abs(pl.y-f.y)<1.5)note=f;   // grįžus prie anglies – raštelis vėl matomas
+ }
+/* ▲▲ GRINCH7: SUMAIŠYTOS ŠUKĖS (3/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH3: ANGLIŲ LIETUS (2/4) – PRADŽIA ▼▼ */
+ {const cyU=Math.max(0,Math.min(HH-VH,pl.y-VH*.6));
+  coalT-=dt;
+  if(coalT<=0){coalT=COAL_EVERY[diff]*(.8+Math.random()*.4);
+   coals.push({x:Math.max(.6,Math.min(WW-.6,pl.x+(Math.random()-.5)*8)),y:cyU-1,vy:0,w:COAL_WIND,rot:0})}
+  for(const co of coals){
+   if(co.w>0){co.w-=dt;continue}                       // Grinčas dar sukasi metimui
+   co.vy=Math.min(co.vy+COAL_G*dt,16);co.y+=co.vy*dt;co.rot+=dt*6;
+   const k=tile(Math.floor(co.x),Math.floor(co.y+.25));
+   const hitP=Math.abs(co.x-pl.x)<HW+.25&&co.y>pl.y-HHT-.2&&co.y<pl.y;
+   if(k===1||k===2||k===4||k===6||hitP||co.y>HH+3){
+    co.dead=1;
+    for(let q=0;q<16;q++)smoke.push({x:co.x,y:co.y,vx:(Math.random()-.5)*2.4,vy:-.8-Math.random()*1.6,life:1.6,r:.25+Math.random()*.3});
+    dark=DARK_T;
+    try{if(ac&&musicOn)tone(120,ac.currentTime,.3,"sawtooth",.05)}catch(e){}
+   }
+  }
+  coals=coals.filter(c=>!c.dead);
+  for(const sm of smoke){sm.x+=sm.vx*dt;sm.y+=sm.vy*dt;sm.vx*=.98;sm.life-=dt;sm.r+=dt*.35}
+  smoke=smoke.filter(q=>q.life>0);
+  dark=Math.max(0,dark-dt)}
+/* ▲▲ GRINCH3: ANGLIŲ LIETUS (2/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH2: VARVEKLIAI (3/4) – PRADŽIA ▼▼ */
+ for(const ic of icicles){
+  if(ic.s===0){                                       // kabo: ar žaidėjas priartėjo?
+   if(Math.abs(pl.x-ic.x)<2.2&&pl.y>ic.y0&&pl.y<ic.y0+8){ic.s=1;ic.t=1}
+  }
+  else if(ic.s===1){                                  // dreba 1 sekundę
+   ic.t-=dt;
+   if(ic.t<=0){ic.s=2;ic.vy=0}
+  }
+  else if(ic.s===2){                                  // krenta
+   ic.vy+=ICE_FALL*dt;ic.y+=ic.vy*dt;
+   if(Math.abs(pl.x-ic.x)<HW+.18&&ic.y+ic.len>pl.y-HHT&&ic.y<pl.y){
+    ic.s=3;ic.t=.35;                                  // pataikė ir sudužo
+    if(shieldT<=0){hurt();return}                     // be skydo – žala
+   }else{
+    const ty=Math.floor(ic.y+ic.len),k=tile(Math.floor(ic.x),ty);
+    if(k===1||k===4||ty>=HH){ic.y=ty-ic.len;ic.s=3;ic.t=.35}   // sudužo į platformą
+   }
+  }
+  else if(ic.s===3)ic.t-=dt;                          // šukių animacija
+ }
+/* ▲▲ GRINCH2: VARVEKLIAI (3/4) – PABAIGA ▲▲ */
+ for(const it of items)if(!it.got&&Math.abs(pl.x-it.x)<.7&&Math.abs(pl.y-.65-it.y)<.9){it.got=1;if(it.t==="h"){hp=Math.min(100,hp+25);if(flipT>0){flipT=0;sayTxt="Valdymas grįžo į normalų! ❤️";sayT=1.8}}else shieldT=12;jingle()}
+ if(shieldT<=0){for(let ty=t2;ty<=b2;ty++)for(let tx=l2;tx<=r2;tx++){const kk=tile(tx,ty);if((kk===2&&pl.y>ty+.45)||(kk===5&&pl.y-HHT<ty+.55&&pl.y>ty+.05)){hurt();return}}}
+ if(pl.y>HH+4){hp=0;die();return}
+ if(Math.abs(pl.x-star.x)<.8&&Math.abs(pl.y-.65-star.y)<1.1){pzOpen=true;jingle();setTimeout(openPz,250)}
+}
+function draw(t){
+ const c=$("cv"),g=c.getContext("2d"),ev=document.body.classList.contains("evil");
+ const gr=g.createLinearGradient(0,0,0,c.height);const B=curBG();gr.addColorStop(0,B.id==="def"?(ev?"#12001c":"#0b1d3f"):B.c[0]);gr.addColorStop(1,B.id==="def"?(ev?"#431060":"#4f8fd0"):B.c[1]);
+ g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);
+ if(B.stars){g.fillStyle="#fff";for(let k=0;k<70;k++){g.globalAlpha=.4+.6*Math.abs(Math.sin(t/700+k));const z=k%5===0?3:2;g.fillRect((k*73)%c.width,(k*47)%(c.height*.75),z,z)}g.globalAlpha=1}
+ if(B.aur){for(let q=0;q<3;q++){g.beginPath();g.moveTo(0,0);for(let x=0;x<=c.width;x+=10)g.lineTo(x,c.height*(.18+q*.1)+Math.sin(x/60+t/900+q*2)*c.height*.06);g.lineTo(c.width,0);g.closePath();g.fillStyle=["rgba(52,211,153,.28)","rgba(56,189,248,.22)","rgba(168,85,247,.2)"][q];g.fill()}}
+ const cx=Math.max(0,Math.min(WW-VW,pl.x-VW/2)),cy=Math.max(0,Math.min(HH-VH,pl.y-VH*.6));
+ g.fillStyle="rgba(255,255,255,.65)";
+ for(const s of snow){const sx=(((s.x-cx*T*s.z*.4)%c.width)+c.width)%c.width,sy=(s.y+t*.02*s.z)%c.height;g.fillRect(sx,sy,2*s.z,2*s.z)}
+g.fillStyle=activeNight()?"#5a0a14":"#ffffff";
+ {const lowY=Math.max(...plats.map(q=>q.y));g.fillRect(0,(lowY+1-cy)*T,c.width,c.height);for(const q of plats)g.fillRect((q.x-cx)*T,(q.y+1-cy)*T,q.w*T,c.height)}
+/* ▼▼ GRINCH10: ŠIKŠNOSPARNIAI (5/6) – PRADŽIA ▼▼ */
+ {const p=cave.p,a=(p.x+2-cx)*T,b=(p.x+p.w-2-cx)*T,base=(p.y-cy)*T,roof=base-T*3.6;   // olos skliautas
+  g.fillStyle="rgba(24,18,36,.82)";g.beginPath();g.moveTo(a-T*.6,base);g.quadraticCurveTo(a-T*.4,roof-T,(a+b)/2,roof-T*1.2);g.quadraticCurveTo(b+T*.4,roof-T,b+T*.6,base);g.closePath();g.fill();
+  g.fillStyle="#3a3048";for(let q=0;q<6;q++){const x=a+(b-a)*(q+.5)/6;g.beginPath();g.moveTo(x-T*.25,roof-T*.3);g.lineTo(x+T*.25,roof-T*.3);g.lineTo(x,roof+T*(.25+(q%3)*.2));g.closePath();g.fill()}}
+/* ▲▲ GRINCH10: ŠIKŠNOSPARNIAI (5/6) – PABAIGA ▲▲ */
+ for(let ty=Math.floor(cy)-1;ty<=cy+VH+1;ty++)for(let tx=Math.floor(cx)-1;tx<=cx+VW+1;tx++){
+  if(tx<0||tx>=WW)continue;const k=tile(tx,ty);if(!k)continue;
+  const x=(tx-cx)*T,y=(ty-cy)*T;
+  if(k===1||k===4){g.fillStyle=k===4?"#9fd3ff":"#6aa7dc";g.fillRect(x,y,T+1,T+1);g.fillStyle="#e6f4ff";g.fillRect(x,y,T+1,Math.max(3,T*.2));
+   if(k===4){g.strokeStyle="#e6f4ff";g.lineWidth=2;g.strokeRect(x+2,y+2,T-4,T-4)}}
+  else if(k===5){g.fillStyle="#eaf6ff";g.strokeStyle="#7dd3fc";g.lineWidth=1.5;g.beginPath();g.moveTo(x+T*.1,y);g.lineTo(x+T*.5,y+T*.62);g.lineTo(x+T*.9,y);g.closePath();g.fill();g.stroke()}
+  /* ▼▼ GRINCH1: KLAMPIOS PUSNYS (5/6) – PRADŽIA ▼▼ */
+else if(k===3){
+   g.fillStyle="#f4faff";g.strokeStyle="#bfe0fa";g.lineWidth=1.5;
+   g.beginPath();
+   g.ellipse(x+T/2,y+T,T*.62,T*.5,0,Math.PI,2*Math.PI);   // pusė elipsės = kauburys
+   g.closePath();g.fill();g.stroke();
+  }
+/* ▲▲ GRINCH1: KLAMPIOS PUSNYS (5/6) – PABAIGA ▲▲ */
+  else if(k===2){g.fillStyle="#d6efff";g.strokeStyle="#2b9bdc";g.lineWidth=2;g.beginPath();g.moveTo(x+T*.08,y+T);g.lineTo(x+T*.5,y+T*.42);g.lineTo(x+T*.92,y+T);g.closePath();g.fill();g.stroke()}
+ }
+/* ▼▼ GRINCH6: PĖDSAKAI ANT LEDO (5/5) – PRADŽIA ▼▼ */
+ for(const ic of ices){const p=ic.p,y=(p.y-cy)*T;
+  for(let tx=p.x+2;tx<p.x+p.w-2;tx++){const x=(tx-cx)*T,cr=cracks[p.y*WW+tx];
+   if(ic.prints.includes(tx)){                                   // žalias Grinčo pėdsakas – saugu
+    g.fillStyle="#16a34a";g.beginPath();g.ellipse(x+T*.5,y+T*.62,T*.22,T*.27,0,0,6.3);g.fill();
+    for(const d of[-.24,0,.24]){g.beginPath();g.moveTo(x+T*(.5+d-.09),y+T*.34);g.lineTo(x+T*(.5+d*1.25),y+T*.05);g.lineTo(x+T*(.5+d+.09),y+T*.34);g.fill()}
+    g.fillRect(x,y,T+1,Math.max(3,T*.14));
+   }else if(cr&&cr.broken){g.fillStyle="#0a2540";g.fillRect(x,y,T+1,c.height)}   // eketė
+   else{g.fillStyle="#cdeeff";g.fillRect(x,y,T+1,T+1);g.strokeStyle=cr?"#0b3a5e":"#5ba8d6";g.lineWidth=cr?2.5:1;g.beginPath();
+    g.moveTo(x+T*.15,y);g.lineTo(x+T*.45,y+T*.4);g.lineTo(x+T*.3,y+T*.7);g.lineTo(x+T*.6,y+T);g.moveTo(x+T*.45,y+T*.4);g.lineTo(x+T*.85,y+T*.55);g.stroke()}
+  }
+ }
+/* ▲▲ GRINCH6: PĖDSAKAI ANT LEDO (5/5) – PABAIGA ▲▲ */
+ const sx=(star.x-cx)*T,sy=(star.y-cy)*T,pu=1+Math.sin(t/250)*.08;
+ g.save();g.shadowColor="#ffd93d";g.shadowBlur=22;g.font=Math.floor(T*1.1*pu)+"px serif";g.textAlign="center";g.textBaseline="middle";g.fillText("🌟",sx,sy);g.restore();
+/* ▼▼ GRINCH5: TRYS RAKTO DALYS (4/5) – PRADŽIA ▼▼ */
+ {const x=(gate.x-cx)*T,base=(gate.y-cy)*T,lift=gate.open*T*3.4,top=base-T*3.2;
+  g.save();
+  if(gate.open<1){                                          // grandinė iki dangaus – vartų neapeisi
+   g.strokeStyle="rgba(156,163,175,"+(.9*(1-gate.open))+")";g.lineWidth=3;g.setLineDash([7,5]);
+   g.beginPath();g.moveTo(x+T*.3,-4);g.lineTo(x+T*.3,top);g.stroke();g.setLineDash([]);
+  }
+  g.fillStyle="#4b5563";g.fillRect(x-T*.12,top-T*.2,T*.14,base-top+T*.2);g.fillRect(x+T*.62,top-T*.2,T*.14,base-top+T*.2);
+  g.beginPath();g.rect(x-T*.12,top,T*.88,base-top);g.clip();   // grotos pakyla į viršų
+  g.fillStyle="#1f7a3a";
+  for(let q=0;q<4;q++)g.fillRect(x+T*(.05+q*.16),top-lift,T*.08,base-top);
+  for(const d of[.12,.5,.88])g.fillRect(x,top+(base-top)*d-lift,T*.66,T*.12);
+  if(!gate.open){g.font=Math.floor(T*.6)+"px serif";g.textAlign="center";g.textBaseline="middle";g.fillText("🔒",x+T*.32,base-T*1.3)}
+  g.restore()}
+ for(const kp of keyParts){if(kp.got)continue;
+  const x=(kp.x-cx)*T,y=(kp.y-cy)*T+Math.sin(t/300+kp.n*2)*T*.1;
+  g.save();g.translate(x,y);g.shadowColor="#ffd93d";g.shadowBlur=14;
+  g.lineCap="round";g.lineJoin="round";g.lineWidth=Math.max(3,T*.13);
+  const part=[()=>g.arc(-T*.24,0,T*.17,0,6.3),                       // 1 dalis: rankena (žiedas)
+   ()=>{g.moveTo(-T*.07,0);g.lineTo(T*.18,0)},                      // 2 dalis: kotas
+   ()=>{g.moveTo(T*.18,0);g.lineTo(T*.4,0);g.lineTo(T*.4,T*.2);g.moveTo(T*.27,0);g.lineTo(T*.27,T*.15)}];  // 3 dalis: dantukai
+  for(const q of[0,1,2].filter(q=>q!==kp.n).concat(kp.n)){           // visas raktas blankus, ši dalis – ryški
+   g.strokeStyle=q===kp.n?"#fbbf24":"rgba(255,255,255,.3)";g.shadowBlur=q===kp.n?14:0;g.beginPath();part[q]();g.stroke()}
+  g.restore()}
+/* ▲▲ GRINCH5: TRYS RAKTO DALYS (4/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH7: SUMAIŠYTOS ŠUKĖS (4/5) – PRADŽIA ▼▼ */
+ for(const f of fakes){const x=(f.x-cx)*T,y=(f.y-cy)*T;g.save();g.translate(x,y);
+  if(f.coal){g.fillStyle="#17171c";g.beginPath();g.moveTo(-T*.32,0);g.lineTo(-T*.22,-T*.32);g.lineTo(T*.06,-T*.42);g.lineTo(T*.3,-T*.22);g.lineTo(T*.34,0);g.closePath();g.fill();
+   g.fillStyle="#ff6a1a";g.fillRect(-T*.06,-T*.2,T*.12,T*.08)}
+  else{g.translate(0,-T*1.2);g.globalAlpha=.6;g.shadowColor="#ffd93d";g.shadowBlur=9;          // kaip tikroji šukė, tik blankesnė
+   g.font=Math.floor(T*1.1*(1+Math.sin(t/250)*.08))+"px serif";g.textAlign="center";g.textBaseline="middle";g.fillText("🌟",0,0)}
+  g.restore()}
+/* ▲▲ GRINCH7: SUMAIŠYTOS ŠUKĖS (4/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH8: PŪGA (5/5) – PRADŽIA ▼▼ */
+ for(const m of mounds){if(m.g<=0)continue;const x=(m.x-cx)*T,y=(m.y-cy)*T,h=MOUND_H*m.g*T*1.15,w=MOUND_W*T*1.5;
+  g.fillStyle="#ffffff";g.strokeStyle="#3b82c4";g.lineWidth=2;g.beginPath();g.moveTo(x-w,y);
+  g.quadraticCurveTo(x-w*.8,y-h*.9,x-w*.25,y-h*.75);g.quadraticCurveTo(x+w*.1,y-h*1.3,x+w*.45,y-h*.8);g.quadraticCurveTo(x+w,y-h*.6,x+w,y);
+  g.closePath();g.fill();g.stroke()}
+/* ▲▲ GRINCH8: PŪGA (5/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH9: ŽALIAS RŪKAS (4/4) – PRADŽIA ▼▼ */
+ for(const f of fogs){const st=fogState(f);if(!st)continue;
+  const x=(f.x-cx)*T,y=(f.y-cy)*T;
+  g.fillStyle="rgba(74,222,70,"+(st===2?.55:.14+.08*Math.sin(t/90))+")";           // blankus = tik įspėja
+  for(const[dx,dy,r]of[[-.45,-.35,.42],[0,-.65,.55],[.45,-.35,.42],[0,-.3,.5]]){
+   g.beginPath();g.arc(x+dx*T+Math.sin(t/260+dx*7)*T*.07,y+dy*T,r*T,0,6.3);g.fill()}
+ }
+/* ▲▲ GRINCH9: ŽALIAS RŪKAS (4/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH10: ŠIKŠNOSPARNIAI (6/6) – PRADŽIA ▼▼ */
+ {const p=cave.p,base=(p.y-cy)*T,lit=lamp>0;
+  if(lit){const px=(pl.x-cx)*T,py=(pl.y-cy)*T-T*.7,gd=g.createRadialGradient(px,py,0,px,py,T*3.2);
+   gd.addColorStop(0,"rgba(255,214,90,.55)");gd.addColorStop(1,"rgba(255,214,90,0)");g.fillStyle=gd;g.fillRect(px-T*3.2,py-T*3.2,T*6.4,T*6.4)}
+  for(const lx of cave.lamps){const x=(lx-cx)*T;                          // žibintas ant stulpelio
+   g.fillStyle="#7a4a21";g.fillRect(x-T*.05,base-T*.5,T*.1,T*.5);
+   g.save();if(!lit){g.shadowColor="#ffd93d";g.shadowBlur=14}g.fillStyle=lit?"#6b6b50":"#ffd93d";g.fillRect(x-T*.2,base-T*.95,T*.4,T*.45);g.restore();
+   g.fillStyle="#2b2b30";g.fillRect(x-T*.25,base-T*1.04,T*.5,T*.1);g.fillRect(x-T*.25,base-T*.55,T*.5,T*.08)}
+  for(let q=0;q<7;q++){                                                   // šikšnosparniai
+   const away=lit?1:0,x=(cave.x0+.4+(cave.x1-cave.x0-.8)*((q*3)%7)/6-cx)*T+Math.sin(t/230+q*2)*T*.25,
+     y=base-T*(.45+(q%4)*.7)+Math.cos(t/190+q)*T*.2-away*T*3.6,f=Math.sin(t/70+q)*T*.18;
+   g.save();g.globalAlpha=away?.3:1;g.translate(x,y);g.fillStyle="#140c1f";g.strokeStyle="#b79be0";g.lineWidth=1;
+   g.beginPath();g.moveTo(0,-T*.08);g.lineTo(T*.45,-T*.2-f);g.lineTo(T*.34,T*.06-f*.4);g.lineTo(T*.18,0);g.lineTo(0,T*.14);g.lineTo(-T*.18,0);g.lineTo(-T*.34,T*.06-f*.4);g.lineTo(-T*.45,-T*.2-f);g.closePath();g.fill();g.stroke();
+   g.fillStyle="#ff4d4d";g.fillRect(-T*.08,-T*.04,2,2);g.fillRect(T*.04,-T*.04,2,2);g.restore()}
+ }
+/* ▲▲ GRINCH10: ŠIKŠNOSPARNIAI (6/6) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH11: LEDO KERAI (4/4) – PRADŽIA ▼▼ */
+ for(const tr of trees){const ice=tr.f>0||tr.wait>0,x=(tr.x-cx)*T+(tr.f>0?Math.sin(t/25)*T*.06:0),y=(tr.y-cy)*T;
+  g.fillStyle="#6b4423";g.fillRect(x-T*.12,y-T*.4,T*.24,T*.4);
+  g.fillStyle=ice?"#bfe9ff":"#1f7a3a";g.strokeStyle=ice?"#3b9fd8":"#0f4d24";g.lineWidth=1.5;
+  for(const[b0,w,h]of[[.3,.75,.95],[.85,.6,.85],[1.4,.45,.8]]){g.beginPath();g.moveTo(x-T*w,y-T*b0);g.lineTo(x,y-T*(b0+h));g.lineTo(x+T*w,y-T*b0);g.closePath();g.fill();g.stroke()}}
+ g.fillStyle="#eaf8ff";g.strokeStyle="#1d6fa5";g.lineWidth=1.5;
+ for(const n of needles){const x=(n.x-cx)*T,y=(n.y-cy)*T;g.beginPath();g.moveTo(x+n.d*T*.4,y);g.lineTo(x-n.d*T*.3,y-T*.12);g.lineTo(x-n.d*T*.3,y+T*.12);g.closePath();g.fill();g.stroke()}
+/* ▲▲ GRINCH11: LEDO KERAI (4/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH12: SARGAS SU MĮSLE (4/4) – PRADŽIA ▼▼ */
+ if(guard&&guard.go<1){const x=(guard.x-cx+guard.go*1.6)*T,y=(guard.y-cy)*T;g.save();g.globalAlpha=1-guard.go;
+  if(!guard.done){g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=3;g.setLineDash([3,9]);g.beginPath();g.moveTo(x,-4);g.lineTo(x,y-T*2.5);g.stroke();g.setLineDash([])}
+  const melt=!!(save.av&&save.av.side==="e");                      // blogajam žaidėjui senis pusiau ištirpęs
+  const ball=(dx,h,rx,ry)=>{g.fillStyle="#fff";g.strokeStyle="#3b82c4";g.lineWidth=2;g.beginPath();g.ellipse(x+T*dx,y-T*h,T*rx,T*ry,0,0,6.3);g.fill();g.stroke()};
+  if(melt){g.fillStyle="#9fd8ff";g.beginPath();g.ellipse(x,y-T*.04,T*1.05,T*.13,0,0,6.3);g.fill();   // bala
+   ball(0,.28,.75,.3);ball(.05,.72,.46,.32);ball(.14,1.17,.3,.26);
+   for(const d of[-.5,-.2,.42])ball(d,.2+((t/600+d)%1+1)%1*-.14,.05,.09);}                            // varva
+  else{ball(0,.5,.55,.55);ball(0,1.25,.4,.4);ball(0,1.82,.29,.29)}
+  const hx=melt?.14:0,hh=melt?1.2:1.82,by=melt?.75:1.3;              // galvos ir rankų vieta
+  g.strokeStyle="#6b4423";g.lineWidth=3;g.beginPath();g.moveTo(x-T*.35,y-T*by);g.lineTo(x-T*.85,y-T*(melt?.35:1.65));g.moveTo(x+T*.35,y-T*by);g.lineTo(x+T*.85,y-T*(melt?.45:1.65));g.stroke();
+  g.fillStyle="#1d1d22";
+  g.fillRect(x+T*(hx-.13),y-T*(hh+.1),T*.07,T*.07);g.fillRect(x+T*(hx+.06),y-T*(hh+(melt?.04:.1)),T*.07,T*.07);
+  for(const h of melt?[.75,.55]:[1.35,1.12])g.fillRect(x-T*.04,y-T*h,T*.08,T*.08);
+  g.fillStyle="#f97316";g.beginPath();g.moveTo(x+T*hx,y-T*(hh+.01));g.lineTo(x+T*(hx-.38),y-T*(hh-(melt?.24:.08)));g.lineTo(x+T*hx,y-T*(hh-.14));g.fill();
+  g.save();g.translate(x+T*hx,y-T*(hh+(melt?.19:.27)));g.rotate(melt?.45:0);g.fillStyle="#1d1d22";   // skrybėlė
+  g.fillRect(-T*.3,-T*.04,T*.6,T*.08);g.fillRect(-T*.19,-T*.36,T*.38,T*.34);g.restore();
+  g.restore()}
+/* ▲▲ GRINCH12: SARGAS SU MĮSLE (4/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH13: PIKTI PINGVINAI (4/4) – PRADŽIA ▼▼ */
+ if(flock)for(const[n,q]of flock.list.entries()){const x=(q.x-cx)*T,y=(q.y-cy)*T,mad=flock.state===1,hop=mad?Math.abs(Math.sin(t/110+n*2))*T*.16:0;
+  g.save();g.translate(x,y-hop);
+  const el=(col,dx,dy,rx,ry,rot)=>{g.fillStyle=col;g.beginPath();g.ellipse(dx*T,dy*T,rx*T,ry*T,rot||0,0,6.3);g.fill()};
+  el("#f59e0b",-.16,-.04,.15,.07);el("#f59e0b",.16,-.04,.15,.07);                  // kojos
+  el("#1f2937",0,-.55,.36,.52);el("#fff",0,-.47,.24,.38);                           // kūnas ir pilvas
+  const flap=mad?Math.sin(t/80+n)*.5:0;el("#1f2937",-.37,-.55,.09,.28,.4+flap);el("#1f2937",.37,-.55,.09,.28,-.4-flap);
+  el("#fff",-.11,-.82,.08,.09);el("#fff",.11,-.82,.08,.09);el("#111",-.1,-.81,.035,.04);el("#111",.1,-.81,.035,.04);
+  g.fillStyle="#f59e0b";g.beginPath();g.moveTo(-T*.1,-T*.72);g.lineTo(T*.1,-T*.72);g.lineTo(0,-T*.56);g.fill();   // snapas
+  if(mad){g.strokeStyle="#ef4444";g.lineWidth=2.5;g.beginPath();g.moveTo(-T*.22,-T*1.02);g.lineTo(-T*.04,-T*.92);g.moveTo(T*.22,-T*1.02);g.lineTo(T*.04,-T*.92);g.stroke()}   // pikti antakiai
+  if(flock.state===2&&n===0){g.font=Math.floor(T*.55)+"px serif";g.textAlign="center";g.textBaseline="middle";g.fillText("🎁",0,-T*1.35)}
+  g.restore()}
+/* ▲▲ GRINCH13: PIKTI PINGVINAI (4/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH2: VARVEKLIAI (4/4) – PRADŽIA ▼▼ */
+ for(const ic of icicles){
+  const ox=ic.s===1?Math.sin(t/25)*T*.05:0,           // drebėjimas
+        ix=(ic.x-cx)*T+ox, iy=(ic.y-cy)*T,
+        ry=(ic.y0-cy)*T,   tipx=(ic.x-cx)*T;
+  {const w=T*4,h=T*1.2,left=tipx-w/2,top=ry-h;           // didelė platforma, nuo kurios kabo varveklis
+   g.fillStyle="#6aa7dc";g.fillRect(left,top,w,h);
+   g.fillStyle="#e6f4ff";g.fillRect(left,top,w,Math.max(3,T*.25));
+   g.fillStyle=activeNight()?"#5a0a14":"#ffffff";          // sniegas ant viršaus
+   for(let q=0;q<4;q++){g.beginPath();g.ellipse(left+T*(q+.5),top,T*.56,T*.3,0,Math.PI,2*Math.PI);g.fill()}
+   g.strokeStyle="#2b6ca3";g.lineWidth=2;g.strokeRect(left,top,w,h);}
+  if(ic.s<3){                                         // pats varveklis
+   g.fillStyle="#dff3ff";g.strokeStyle="#7dd3fc";g.lineWidth=1.5;
+   g.beginPath();g.moveTo(ix-T*.2,iy);g.lineTo(ix+T*.2,iy);g.lineTo(ix,iy+ic.len*T);
+   g.closePath();g.fill();g.stroke();
+  }else if(ic.t>0){                                   // sudužusio šukės blėsta
+   g.fillStyle="rgba(223,243,255,"+(ic.t/.35)+")";
+   for(const d of[-.3,0,.3])g.fillRect(ix+d*T-2,iy+ic.len*T-4-(.35-ic.t)*T*.6,5,5);
+  }
+ }
+/* ▲▲ GRINCH2: VARVEKLIAI (4/4) – PABAIGA ▲▲ */
+ /* ▼▼ GRINCH3: ANGLIŲ LIETUS (3/4) – PRADŽIA ▼▼ */
+ for(const co of coals){const x=(co.x-cx)*T,y=(co.y-cy)*T;
+  if(co.w>0){g.font=Math.floor(T*.9)+"px serif";g.textAlign="center";g.textBaseline="middle";g.fillText("😈",x,Math.max(T*.6,T*.5)+Math.sin(t/60)*2);g.fillStyle="rgba(0,0,0,.35)";g.fillRect(x-1,T*1.1,2,T*.5);continue}
+  g.save();g.translate(x,y);g.rotate(co.rot);g.fillStyle="#17171c";g.beginPath();g.moveTo(-T*.26,-T*.1);g.lineTo(-T*.08,-T*.28);g.lineTo(T*.2,-T*.2);g.lineTo(T*.28,T*.08);g.lineTo(T*.06,T*.28);g.lineTo(-T*.2,T*.2);g.closePath();g.fill();g.fillStyle="#ff6a1a";g.fillRect(-T*.05,-T*.03,T*.1,T*.08);g.restore()}
+ for(const sm of smoke){g.fillStyle="rgba(20,20,24,"+Math.min(.7,sm.life*.5)+")";g.beginPath();g.arc((sm.x-cx)*T,(sm.y-cy)*T,sm.r*T,0,6.3);g.fill()}
+ /* ▲▲ GRINCH3: ANGLIŲ LIETUS (3/4) – PABAIGA ▲▲ */
+ /* ▼▼ GRINCH4: APVERSTI ŽENKLAI (4/5) – PRADŽIA ▼▼ */
+ for(const sg of signs){const x=(sg.x-cx)*T,y=(sg.y-cy)*T;g.save();g.globalAlpha=sg.used?.35:1;
+  g.fillStyle="#7a4a21";g.fillRect(x-T*.05,y-T*.75,T*.1,T*.75);          // stulpas
+  g.fillStyle=sg.used?"#9ca3af":"#f59e0b";g.strokeStyle="#5a3010";g.lineWidth=2;
+  g.beginPath();g.moveTo(x+T*.4,y-T*.95);g.lineTo(x-T*.2,y-T*.95);g.lineTo(x-T*.45,y-T*.75);g.lineTo(x-T*.2,y-T*.55);g.lineTo(x+T*.4,y-T*.55);g.closePath();g.fill();g.stroke();  // rodyklė į kairę (atgal)
+  g.fillStyle="#fff";g.font="bold "+Math.floor(T*.3)+"px system-ui";g.textAlign="center";g.textBaseline="middle";g.fillText("⇄",x+T*.08,y-T*.75);g.restore()}
+ /* ▲▲ GRINCH4: APVERSTI ŽENKLAI (4/5) – PABAIGA ▲▲ */
+ for(const it of items){if(it.got)continue;g.font=Math.floor(T*.8)+"px serif";g.textAlign="center";g.textBaseline="middle";g.fillText(it.t==="h"?"❤️":"🛡️",(it.x-cx)*T,(it.y-cy)*T+Math.sin(t/300+it.x)*T*.1)}
+ if((flash<=0||Math.floor(t/80)%2===0)&&avImg&&avImg.complete){const h=1.425*T,w=h*100/154;g.save();g.translate((pl.x-cx)*T,(pl.y-cy)*T);g.scale(pl.face,1);g.drawImage(avImg,-w/2,-h+T*.03,w,h);g.restore()}
+ if(sayT>0){const px=(pl.x-cx)*T,py=(pl.y-cy)*T-1.425*T-6,txt=sayTxt;g.font="bold "+Math.max(11,Math.floor(T*.42))+"px system-ui";g.textAlign="center";g.textBaseline="middle";const tw=g.measureText(txt).width+16,bh=24,bx=Math.max(4,Math.min(c.width-tw-4,px-tw/2)),by=Math.max(4,py-bh-8);
+  g.fillStyle="#fff";g.strokeStyle="#333";g.lineWidth=1.5;g.beginPath();g.moveTo(bx+8,by);g.lineTo(bx+tw-8,by);g.quadraticCurveTo(bx+tw,by,bx+tw,by+8);g.lineTo(bx+tw,by+bh-8);g.quadraticCurveTo(bx+tw,by+bh,bx+tw-8,by+bh);g.lineTo(px+6,by+bh);g.lineTo(px,by+bh+8);g.lineTo(px-6,by+bh);g.lineTo(bx+8,by+bh);g.quadraticCurveTo(bx,by+bh,bx,by+bh-8);g.lineTo(bx,by+8);g.quadraticCurveTo(bx,by,bx+8,by);g.closePath();g.fill();g.stroke();
+  g.fillStyle="#222";g.fillText(txt,bx+tw/2,by+bh/2)}
+}
+function panelCol(){const B=curBG(),ev=document.body.classList.contains("evil");const h=B.id==="def"?(ev?"#12001c":"#0b1d3f"):B.c[0];const n=parseInt(h.slice(1),16);return "rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+",.78)"}
+function hud(){const c=$("cv"),g=c.getContext("2d");
+/* ▼▼ GRINCH3: ANGLIŲ LIETUS (4/4) – PRADŽIA ▼▼ */
+ if(dark>0){const a=.92*Math.min(1,dark/.8,(DARK_T-dark)/.25),cx=Math.max(0,Math.min(WW-VW,pl.x-VW/2)),cy=Math.max(0,Math.min(HH-VH,pl.y-VH*.6)),px=(pl.x-cx)*T,py=(pl.y-cy)*T-T*.7;
+  const gd=g.createRadialGradient(px,py,0,px,py,T*5);gd.addColorStop(0,"rgba(4,4,8,0)");gd.addColorStop(.28,"rgba(4,4,8,0)");gd.addColorStop(1,"rgba(4,4,8,"+a+")");
+  g.fillStyle=gd;g.fillRect(0,0,c.width,c.height)}
+/* ▲▲ GRINCH3: ANGLIŲ LIETUS (4/4) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH5: TRYS RAKTO DALYS (5/5) – PRADŽIA ▼▼ */
+ {const c2=keyCount();g.fillStyle=panelCol();g.fillRect(c.width-90,34,84,22);g.font="bold 13px system-ui";g.textAlign="right";g.textBaseline="middle";g.fillStyle=c2===3?"#4ade80":"#fbbf24";g.fillText("🗝️ "+c2+"/3",c.width-14,45)}
+/* ▲▲ GRINCH5: TRYS RAKTO DALYS (5/5) – PABAIGA ▲▲ */
+/* ▼▼ GRINCH4: APVERSTI ŽENKLAI (5/5) – PRADŽIA ▼▼ */
+ if(flipT>0){g.fillStyle=panelCol();g.fillRect(c.width-140,6,134,24);g.font="bold 12px system-ui";g.textAlign="right";g.textBaseline="middle";g.fillStyle="#fbbf24";g.fillText("🔄 Apversta: "+Math.ceil(flipT)+" s",c.width-10,19)}
+/* ▲▲ GRINCH4: APVERSTI ŽENKLAI (5/5) – PABAIGA ▲▲ */
+ g.fillStyle=panelCol();g.fillRect(6,6,132,24);
+ g.font="17px serif";g.textBaseline="middle";g.textAlign="center";for(let q=0;q<5;q++){const f=Math.max(0,Math.min(1,(hp-q*20)/20));g.globalAlpha=f>=1?1:f>0?.55:.2;g.fillText("❤️",19+q*24,19)}g.globalAlpha=1;g.textAlign="left";
+/* ▼▼ GRINCH1: KLAMPIOS PUSNYS (6/6) – PRADŽIA ▼▼ */
+if(slowNow){
+  g.font="13px system-ui";g.fillStyle=panelCol();
+  const yy=shieldT>0?60:34;                          // po skydo juostele, jei ji rodoma
+  g.fillRect(6,yy,118,22);
+  g.fillStyle="#e6f4ff";g.textAlign="left";
+  g.fillText("❄️ Pusnis: lėčiau",10,yy+11);
+ }
+/* ▲▲ GRINCH1: KLAMPIOS PUSNYS (6/6) – PABAIGA ▲▲ */
+ if(shieldT>0){g.font="13px system-ui";g.fillStyle=panelCol();g.fillRect(6,34,74,22);g.fillStyle="#7dd3fc";g.fillText("🛡️ "+Math.ceil(shieldT)+" s",10,45);
+  const cx=Math.max(0,Math.min(WW-VW,pl.x-VW/2)),cy=Math.max(0,Math.min(HH-VH,pl.y-VH*.6));
+  g.strokeStyle="rgba(125,211,252,.9)";g.lineWidth=3;g.beginPath();g.arc((pl.x-cx)*T,(pl.y-cy)*T-T*.45,T*.62,0,6.3);g.stroke()}
+/* ▼▼ GRINCH7: SUMAIŠYTOS ŠUKĖS (5/5) – PRADŽIA ▼▼ */
+ if(trickT>0){                                              // apgaulė: atrodo, kad lygis baigtas
+  const w=Math.min(270,c.width-16),x=(c.width-w)/2,y=c.height*.28;
+  g.fillStyle="#fff";g.strokeStyle="#4f46e5";g.lineWidth=3;g.fillRect(x,y,w,112);g.strokeRect(x,y,w,112);
+  g.textAlign="center";g.textBaseline="middle";g.fillStyle="#183047";g.font="bold 15px system-ui";
+  g.fillText("✅ Perėjote į kitą lygį! 🌟",c.width/2,y+28);g.fillText("Radote šukę "+(lvl+1)+"/10",c.width/2,y+54);
+  g.fillStyle="#f59e0b";g.font="24px system-ui";g.fillText("★★★",c.width/2,y+87);
+ }else if(note&&(noteT>0||(Math.abs(pl.x-note.x)<1.5&&Math.abs(pl.y-note.y)<1.5))){
+  const cx=Math.max(0,Math.min(WW-VW,pl.x-VW/2)),cy=Math.max(0,Math.min(HH-VH,pl.y-VH*.6));
+  const w=Math.min(250,c.width-16),lines=[];g.font="13px system-ui";let line="";
+  for(const word of NOTES[lvl].split(" ")){const next=line?line+" "+word:word;if(line&&g.measureText(next).width>w-20){lines.push(line);line=word}else line=next}
+  lines.push(line);
+  const h=34+lines.length*17,x=Math.max(8,Math.min(c.width-w-8,(note.x-cx)*T-w/2));
+  let y=(note.y-cy)*T-T*3-h;if(y<62)y=(note.y-cy)*T+T*.6;y=Math.max(62,Math.min(c.height-h-6,y));   // neuždengia skaitiklių
+  g.fillStyle="#fdf3d0";g.strokeStyle="#8b5a2b";g.lineWidth=2;g.fillRect(x,y,w,h);g.strokeRect(x,y,w,h);
+  g.textAlign="left";g.textBaseline="middle";g.fillStyle="#8a1c1c";g.font="bold 13px system-ui";g.fillText("📜 Apgavau! Šukė netikra.",x+10,y+15);
+  g.fillStyle="#3b2a14";g.font="13px system-ui";lines.forEach((l,n)=>g.fillText(l,x+10,y+34+n*17));
+ }
+/* ▲▲ GRINCH7: SUMAIŠYTOS ŠUKĖS (5/5) – PABAIGA ▲▲ */
+ /* GRINCH8: pūgos vaizdas */
+ if(storm){g.fillStyle="rgba(235,245,255,.16)";g.fillRect(0,0,c.width,c.height);g.strokeStyle="rgba(255,255,255,.8)";g.lineWidth=2;g.beginPath();
+  const now=performance.now();for(let k=0;k<70;k++){const x=c.width-((now*.35+k*97)%(c.width+40)),y=(now*.09+k*61)%c.height;g.moveTo(x,y);g.lineTo(x+9,y-3)}g.stroke()}
+ if(storm||stormT<1.5){g.fillStyle=panelCol();g.fillRect(c.width-140,60,134,22);g.font="bold 12px system-ui";g.textAlign="right";g.textBaseline="middle";g.fillStyle="#e6f4ff";
+  g.fillText(storm?"🌨️ Pūga! "+Math.ceil(stormT)+" s":"🌨️ Artėja pūga!",c.width-10,71)}
+ /* GRINCH10: žibinto laikmatis */
+ if(lamp>0){g.fillStyle=panelCol();g.fillRect(c.width-90,86,84,22);g.font="bold 13px system-ui";g.textAlign="right";g.textBaseline="middle";g.fillStyle="#ffd93d";g.fillText("🏮 "+Math.ceil(lamp)+" s",c.width-14,97)}
+}
+function loop(t){
+ if($("game").hidden){raf=0;return}
+ const raw=Math.min(.25,(t-lastT)/1000||0),dt=Math.min(.033,raw);lastT=t;if(timing)tElapsed+=raw;const ov=timing&&tElapsed>PAR[diff]+EXTRA;$("retry").hidden=!ov;$("retryPz").hidden=!ov;
+ if(!pzOpen)update(dt);
+ {const G=$("gift"),on=!!(flock&&flock.state===1&&!pzOpen);G.hidden=!on;   // GRINCH13
+  if(on){const c=giftCost(),txt=c?"🎁 Atiduoti dovaną ($"+c+")":"🎁 Atsiprašyti (taškų nėra)";if(G.textContent!==txt)G.textContent=txt}}
+ flash=Math.max(0,flash-dt);sayT=Math.max(0,sayT-dt);draw(t);hud();raf=requestAnimationFrame(loop);
+}
+function startMaze(i){
+ $("quiz").hidden=true;lvl=i;pzOpen=false;tElapsed=0;timing=true;$("pz").hidden=true;genLevel(i);hp=save.hp==null?100:save.hp;shieldT=0;$("over").hidden=true;
+ const W=Math.min(460,innerWidth)-32;T=Math.floor(W/VW);
+ const c=$("cv");c.width=T*VW;c.height=T*VH;c.style.width=c.width+"px";c.style.height=c.height+"px";
+ pl={x:1.5,y:plats[0].y,vx:0,vy:0,face:1,ground:false};cp={x:1.5,y:plats[0].y};
+ keys.l=keys.r=keys.j=0;jprev=0;jbuf=0;coy=0;flash=0;sayT=0;coals=[];smoke=[];dark=0;coalT=4;flipT=0;
+ snow=Array.from({length:40},(_,k)=>({x:(k*97)%c.width,y:(k*53)%c.height,z:.5+(k%3)*.4}));
+ avImg=new Image();avImg.src="data:image/svg+xml;utf8,"+encodeURIComponent(avSVG(save.av||DEF));
+ $("gInfo").textContent="📍 "+LOC[i]+" · šukė "+(i+1)+"/10 · $"+total();
+ show("game");
+ if(i===9){pzOpen=true;timing=false;$("warnT").textContent="Jei čia mirsi (baigsis gyvybės arba nukrisi), turėsi pradėti viską iš naujo – "+DNL[diff]+" sunkumo žaidimą nuo 1 lygio.";$("warn").hidden=false}
+ if(!raf){lastT=performance.now();raf=requestAnimationFrame(loop)}
+}
+document.addEventListener("keydown",e=>{if(!$("game").hidden&&(e.key==="g"||e.key==="G"))giveGift()});
+const KM={ArrowLeft:"l",a:"l",A:"l",ArrowRight:"r",d:"r",D:"r",ArrowUp:"j",w:"j",W:"j"," ":"j"};
+document.addEventListener("keydown",e=>{if($("game").hidden)return;const k=KM[e.key];if(k){e.preventDefault();keys[k]=1}});
+document.addEventListener("keyup",e=>{const k=KM[e.key];if(k)keys[k]=0});
+document.querySelectorAll(".pad button").forEach(b=>{const k=b.dataset.k;
+ b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=1;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+ const off=()=>{keys[k]=0};b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("lostpointercapture",off)});
+
+$("retry").onclick=$("retryPz").onclick=()=>{$("pz").hidden=true;startMaze(lvl)};
+$("gift").addEventListener("pointerdown",e=>{e.preventDefault();giveGift()});   // GRINCH13
+$("gift").onclick=giveGift;
+$("warnGo").onclick=()=>{$("warn").hidden=true;tElapsed=0;timing=true;pzOpen=false};
+$("oRe").onclick=()=>{$("over").hidden=true;startMaze(0)};
+$("oMenu").onclick=()=>{$("over").hidden=true;pzOpen=false;menu()};
+
+/* ▼▼ GRINCH12: SARGAS SU MĮSLE (3/4) – PRADŽIA ▼▼ */
+function askQuiz(){
+ pzOpen=true;timing=false;keys.l=keys.r=keys.j=0;
+ const q=QUIZ[quizN%QUIZ.length],L=$("quizA");$("quizQ").textContent=q[0];L.innerHTML="";
+ q.slice(1).map((a,n)=>({a:a,ok:n===0,o:Math.random()})).sort((x,y)=>x.o-y.o).forEach(v=>{
+  const b=document.createElement("button");b.className="b";b.textContent=v.a;b.disabled=true;
+  b.onclick=()=>answer(v.ok);L.appendChild(b)});
+ setTimeout(()=>L.querySelectorAll("button").forEach(b=>b.disabled=false),600);   // kad netyčia nepaspaustum
+ $("quiz").hidden=false;
+}
+function answer(ok){
+ $("quiz").hidden=true;pzOpen=false;timing=true;sayT=2.4;
+ if(ok){guard.done=1;sayTxt="Teisingai! Kelias laisvas!";jingle()}
+ else{quizN++;pl.x=1.5;pl.y=plats[0].y;pl.vx=0;pl.vy=0;pl.face=1;cp={x:pl.x,y:pl.y};flipT=0;lamp=0;calmTrees();sayTxt="Neteisingai! Vėl pradžioje!";
+  try{if(ac&&musicOn)tone(160,ac.currentTime,.4,"sawtooth",.05)}catch(e){}}
+}
+/* ▲▲ GRINCH12: SARGAS SU MĮSLE (3/4) – PABAIGA ▲▲ */
+/* ---------- LIGHTS PUZZLE (ledo užraktas) ---------- */
+let grid,sol,pmv,hist,pdone,pc,hintsLeft=99;
+function hl(){$("hint").hidden=DF[diff].h===0;$("hint").textContent="💡 Užuomina"}
+function apply(g,n,pat,x,y){for(const[dx,dy]of PATS[pat].o){const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<n&&b<n)g[b*n+a]^=1}}
+function openPz(){pzOpen=true;pzStart();$("pz").hidden=false}
+function pzStart(){
+ const c=Object.assign({},PZ[lvl]),n=c.n,r=rng(lvl*977+13);c.k=Math.max(2,Math.min(n*n-1,c.k+DF[diff].k));pc=c;hintsLeft=DF[diff].h;
+ do{grid=Array(n*n).fill(1);sol=new Set();while(sol.size<c.k)sol.add(Math.floor(r()*n*n));
+  for(const s of sol)apply(grid,n,c.p,s%n,Math.floor(s/n))}while(grid.every(v=>v));
+ pmv=0;hist=[];pdone=false;$("pmsg").innerHTML="";
+ $("pSub").textContent=(save.av&&save.av.side==="e")?"Paversk visus žalius langelius raudonais, kad ištirptų ledas ir šukė taptų tavo.":"Paversk visus baltus langelius šviesiai mėlynais, kad ištirptų ledas ir atsiskleistų šukė.";
+ prender();
+}
+function prender(){
+ const c=pc,n=c.n,B=$("board");hl();B.style.gridTemplateColumns=`repeat(${n},1fr)`;B.innerHTML="";
+ grid.forEach((v,i)=>{const b=document.createElement("button");b.className="c"+(v?" on":"");b.setAttribute("aria-label","Langelis "+(i+1));b.onclick=()=>press(i);B.appendChild(b)});
+ $("pm").textContent=pmv;$("pp").textContent=c.k;$("patname").textContent=PATS[c.p].n;
+ const m=$("mini");m.innerHTML="";
+ for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){const e=document.createElement("i");if(PATS[c.p].o.some(o=>o[0]===x&&o[1]===y))e.className="on";m.appendChild(e)}
+ $("undo").disabled=!hist.length;
+}
+function press(i){
+ if(pdone)return;const n=PZ[lvl].n;apply(grid,n,PZ[lvl].p,i%n,Math.floor(i/n));
+ hist.push(i);pmv++;blip();prender();if(grid.every(v=>v))pwin();
+}
+function pwin(){
+ pdone=true;jingle();const par=pc.k,st=pmv<=par?3:pmv<=par+3?2:1,last=lvl===9;timing=false;const secs=Math.round(tElapsed),fin=last&&diff==="h",evil=!!(save.av&&save.av.side==="e");const endMsg=fin?(evil?"😈 Blogasis laimėjo! Žvaigždė ir visos šukės dabar tavo, Kalėdos atšauktos, o Grinčas triumfuoja! Blogoji pusė laimėjo žaidimą!":"🌟 Žvaigždė vėl šviečia! Kalėdos išgelbėtos – gerosios pusės pergalė! Tik ką gi Kalėdų Senelis padarė prieš 50 metų…?"):last?("🎉 "+(diff==="e"?"Lengvas":"Vidutinis")+" sunkumas įveiktas! Atsirakino "+(diff==="e"?"vidutinis":"sunkiausias")+" sunkumas!"):"✅ Perėjote į kitą lygį! 🌟 Radote šukę "+(lvl+1)+"/10";
+ save.stars[lvl]=Math.max(save.stars[lvl]||0,st);
+ save.best[lvl]=Math.min(save.best[lvl]||999,pmv);save.times=save.times||{};save.times[lvl]=Math.min(save.times[lvl]||99999,secs);
+ save.coins=(save.coins||0)+COIN[diff];save.hp=hp;
+ if(!last)save.unlocked=Math.max(save.unlocked,lvl+1);
+ persist();
+ $("pmsg").innerHTML=`<div style="font-size:1.15rem;margin-bottom:4px">${endMsg}</div>${"★".repeat(st)}${"☆".repeat(3-st)} Išspręsta per ${pmv} ėj.<br>+$${COIN[diff]}! Viso: $${total()}<br>⏱ Laikas: ${fmt(secs)} (vidurkis ${fmt(PAR[diff])})${secs<=PAR[diff]?" 🚀 greičiau nei vidurkis!":""}<br>`;
+ const b=document.createElement("button");b.className="b p";b.style.cssText="margin-top:10px;width:100%";
+ b.textContent=last?"Į meniu":"Kitas lygis →";
+ b.onclick=()=>{$("pz").hidden=true;pzOpen=false;last?menu():startMaze(lvl+1)};$("pmsg").appendChild(b);
+}
+$("undo").onclick=()=>{if(pdone||!hist.length)return;const i=hist.pop(),n=PZ[lvl].n;apply(grid,n,PZ[lvl].p,i%n,Math.floor(i/n));pmv=Math.max(0,pmv-1);prender()};
+$("reset").onclick=pzStart;
+$("hint").onclick=()=>{if(pdone||hintsLeft<=0)return;hintsLeft--;hl();const need=new Set(sol);for(const h of hist){need.has(h)?need.delete(h):need.add(h)}
+ const a=[...need];if(!a.length)return;const cell=$("board").children[a[0]];cell.classList.add("hint");setTimeout(()=>cell.classList.remove("hint"),1800)};
+
+/* ---------- RESULTS ---------- */
+function showRes(){
+ $("res").innerHTML=`<div class="row"><b>Sunkumas: ${DN[diff]}</b><span>$${total()}</span></div>`+PZ.map((c,i)=>`<div class="row"><span>${i+1}. ${LOC[i]}</span><span>${save.best[i]?("★".repeat(save.stars[i]||0)+" · "+save.best[i]+" ėj."+(save.times&&save.times[i]?" · ⏱ "+fmt(save.times[i]):"")):"–"}</span></div>`).join("");
+ show("results");
+}
+$("clr").onclick=()=>{save={unlocked:0,stars:{},best:{},av:save.av,coins:0,times:{},bank:(save.bank||0)+(save.coins||0),presets:save.presets,spent:save.spent,owned:save.owned,bg:save.bg,diff:diff,name:save.name,d:save.d,storySeen:save.storySeen};persist();showRes()};
+
+/* ---------- MUSIC ---------- */
+let vol=10,mg;try{const v=localStorage.getItem("star-vol2");if(v!==null)vol=Math.max(0,Math.min(100,+v||0))}catch(e){}
+function getMG(){if(!mg){mg=ac.createGain();mg.gain.value=vol/100;mg.connect(ac.destination)}return mg}
+let ac,musicOn=true,timer,step_=0,started=false;
+const mel=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,659.25,783.99,1046.5,783.99,587.33,783.99,659.25,523.25],bass=[130.81,130.81,174.61,174.61,196,196,130.81,130.81];
+function tone(f,t,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(getMG());o.start(t);o.stop(t+d+.05)}
+function music(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();clearInterval(timer);step_=0;let next=ac.currentTime+.1;
+ timer=setInterval(()=>{while(next<ac.currentTime+.6){const i=step_%mel.length;tone(mel[i],next,.45,"triangle",.06);if(i%2===0)tone(bass[i/2],next,.7,"sine",.08);step_++;next+=.3}},200)}catch(e){}}
+function blip(){if(ac&&musicOn)try{tone(660,ac.currentTime,.08,"sine",.04)}catch(e){}}
+function jingle(){if(ac&&musicOn)try{[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,ac.currentTime+i*.12,.35,"triangle",.09))}catch(e){}}
+document.addEventListener("pointerdown",()=>{if(!started){started=true;if(musicOn)music()}});
+function toggleMusic(){musicOn=!musicOn;$("snd").textContent=musicOn?"🔊 Muzika: įjungta (M)":"🔇 Muzika: išjungta (M)";if(musicOn)music();else clearInterval(timer)}
+$("snd").onclick=toggleMusic;
+$("vol").oninput=()=>{vol=+$("vol").value;$("volL").textContent="Garsas: "+vol;if(mg)mg.gain.value=vol/100;try{localStorage.setItem("star-vol2",vol)}catch(e){}};
+document.addEventListener("keydown",e=>{if((e.key==="m"||e.key==="M")&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=="range"))toggleMusic()});
+
+/* ---------- MENU WIRING ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function stash(){save.d=save.d||{};save.d[diff]={unlocked:save.unlocked,stars:save.stars,best:save.best,coins:save.coins,hp:save.hp,times:save.times}}
+function setDiff(nd){stash();diff=nd;const t=save.d[nd]||{unlocked:0,stars:{},best:{},coins:0};save.unlocked=t.unlocked;save.stars=t.stars;save.best=t.best;save.coins=t.coins;save.times=t.times||{};save.hp=t.hp==null?100:t.hp;save.diff=nd;persist()}
+function sum(k){const t=k===diff?save:((save.d&&save.d[k])||{unlocked:0,coins:0,stars:{}});
+ return (t.stars&&t.stars[9]?"✅ Visi 10 lygių":"Lygis "+(Math.min(t.unlocked||0,9)+1)+"/10")+" · ❤️ ×"+Math.ceil((t.hp==null?100:t.hp)/20)}
+function totalOf(p){return Math.max(0,(p.bank||0)+["e","m","h"].reduce((a,k)=>a+((k===(p.diff||"e")?p.coins:(p.d&&p.d[k]&&p.d[k].coins))||0),0)-(p.spent||0))}
+function total(){return totalOf(save)}
+const BGS=[{id:"def",n:"Numatytasis dangus",p:0,c:["#0b1d3f","#4f8fd0"]},{id:"red",n:"Raudonas dangus",p:250,c:["#3b0505","#e0452f"]},{id:"star",n:"Žvaigždėtas mėlynas dangus",p:500,c:["#020617","#1e3a8a"],stars:1},{id:"neb",n:"Violetinė ūkas",p:750,c:["#1a0a3a","#8b3fd0"],stars:1},{id:"aur",n:"Šiaurės pašvaistė",p:1000,c:["#020b1a","#0b3d4f"],stars:1,aur:1}];
+function curBG(){return BGS.find(b=>b.id===(save.bg||"def")&&(b.p===0||(save.owned||[]).includes(b.id)))||BGS[0]}
+function showShop(){$("shopCoins").textContent="Turi: $"+total();const L=$("shopList");L.innerHTML="";
+ BGS.forEach(b=>{const own=b.p===0||(save.owned||[]).includes(b.id),cur=curBG().id===b.id,need=b.p-total();
+  const el=document.createElement("button");el.className="b"+(cur?" p":"");el.style.cssText="text-align:left;display:flex;align-items:center;gap:12px";
+  el.disabled=!own&&need>0;
+  el.innerHTML=`<span style="width:44px;height:44px;border-radius:10px;flex:none;background:linear-gradient(${b.c[0]},${b.c[1]})"></span><span style="flex:1">${b.n}<br><small>${own?(cur?"✅ Naudojamas":"Turima – spausk, kad naudotum"):(need>0?"$"+b.p+" · trūksta $"+need:"$"+b.p)}</small></span>`;
+  el.onclick=()=>{if(own){save.bg=b.id}else{if(total()<b.p)return;save.spent=(save.spent||0)+b.p;save.owned=[...(save.owned||[]),b.id];save.bg=b.id}persist();showShop()};L.appendChild(el)});
+ show("shop")}
+function showSettings(){$("volL").textContent="Garsas: "+vol;$("vol").value=vol;$("invCoins").textContent="Turi: $"+total();
+ const L=$("invList");L.innerHTML="";
+ BGS.filter(b=>b.p===0||(save.owned||[]).includes(b.id)).forEach(b=>{const cur=curBG().id===b.id,el=document.createElement("button");el.className="b"+(cur?" p":"");el.style.cssText="text-align:left;display:flex;align-items:center;gap:12px";
+  el.innerHTML=`<span style="width:36px;height:36px;border-radius:10px;flex:none;background:linear-gradient(${b.c[0]},${b.c[1]})"></span><span style="flex:1">${b.n}<br><small>${cur?"✅ Naudojamas":"Spausk, kad naudotum"}</small></span>`;
+  el.onclick=()=>{save.bg=b.id;persist();showSettings()};L.appendChild(el)});
+ show("settings")}
+const PREV={m:"e",h:"m"},DNL={e:"lengvą",m:"vidutinį",h:"sunkiausią"};
+function getD(k){return k===diff?save:((save.d&&save.d[k])||{})}
+function done(k){const t=getD(k);return !!(t.stars&&t.stars[9])}
+function toDiff(){$("dSub").textContent="Įveik 10 lengvų lygių – atsivers vidutinis, tada sunkiausias. Kiekvienas sunkumas saugomas atskirai.";
+ document.querySelectorAll("[data-df]").forEach(b=>{const k=b.dataset.df,lk=!!(PREV[k]&&!done(PREV[k]));b.disabled=lk;const e=b.querySelector(".ds");e.textContent=lk?"🔒 Pirmiausia įveik "+DNL[PREV[k]]+" sunkumą":sum(k)});show("diff")}
+$("themeChoices").querySelectorAll("[data-theme-choice]").forEach(b=>b.onclick=()=>setThemeMode(b.dataset.themeChoice));
+applyTheme();
+$("bPlay").onclick=()=>save.av?toDiff():openAvatar("play");
+let pendingGo=null;
+document.querySelectorAll("[data-df]").forEach(b=>b.onclick=()=>{setDiff(b.dataset.df);
+ const go=()=>startMaze(Math.min(save.unlocked,9));
+ if(!save.storySeen&&(save.unlocked>0||(save.coins||0)>0)){save.storySeen=1;persist()}
+ if(!save.storySeen){pendingGo=go;$("storyM").hidden=false}else go()});
+$("storyGo").onclick=()=>{save.storySeen=1;persist();$("storyM").hidden=true;const g=pendingGo;pendingGo=null;if(g)g()};
+$("storyBack").onclick=()=>{$("storyM").hidden=true;pendingGo=null};
+$("dBack").onclick=menu;
+$("bAv").onclick=()=>openAvatar("menu");
+$("bRes").onclick=showRes;$("bSet").onclick=showSettings;$("setBack").onclick=menu;$("bShop").onclick=showShop;$("shopBack").onclick=showSettings;
+$("bSt").onclick=()=>{$("story").hidden=!$("story").hidden};
+$("resBack").onclick=menu;$("avBack").onclick=()=>{if(!save.name&&store.last&&store.p[store.last]){save=Object.assign(NEWSAVE(),store.p[store.last]);diff=save.diff||"e"}menu()};$("gMenu").onclick=()=>{$("pz").hidden=true;pzOpen=false;menu()};
+$("avOk").onclick=()=>{const nm=$("pname").value.trim();
+ if(!nm){$("avErr").textContent="Įveskite savo vardą, kad galėtume išsaugoti žaidimą.";return}
+ if(nm!==save.name&&store.p[nm]){$("avErr").textContent="Toks vardas jau yra. Pasirinkite kitą.";return}
+ if(save.name&&nm!==save.name)delete store.p[save.name];save.name=nm;save.av=Object.assign({},draft);persist();applySide();afterAv==="play"?toDiff():menu()};
+function showProfiles(){const L=$("plist");L.innerHTML="";const names=Object.keys(store.p);
+ if(!names.length)L.innerHTML='<p class="sub">Dar nėra išsaugotų žaidėjų.</p>';
+ names.forEach(n=>{const p=store.p[n],b=document.createElement("button");b.className="b";
+  b.textContent=(n===save.name?"✅ ":"")+(p.av&&p.av.side==="e"?"😈 ":"😇 ")+n+" · $"+totalOf(p)+" · lygis "+(Math.min(p.unlocked||0,9)+1);
+  b.onclick=()=>{save=Object.assign(NEWSAVE(),p);diff=save.diff||"e";store.last=n;persist();menu()};L.appendChild(b)});
+ show("profiles")}
+$("bPr").onclick=showProfiles;$("pBack").onclick=showSettings;
+$("pNewG").onclick=()=>{save=NEWSAVE();diff="e";applySide();openAvatar("play")};
+$("pNewE").onclick=()=>{save=NEWSAVE();save.av={side:"e"};diff="e";applySide();openAvatar("play")};
+const rc=()=>"#"+Array.from({length:3},()=>Math.floor(Math.random()*256).toString(16).padStart(2,"0")).join("");
+const SK=["#f6d2b0","#ffdbac","#e8b98f","#c68642","#8d5524"];
+$("rnd").onclick=()=>{for(const k in CK)draft[k]=rc();{const p=draft.side==="e"?SKE:SKG;draft.skin=p[Math.floor(Math.random()*p.length)]}drawOpts()};
+menu();
+</script>
+</body>
+</html>
