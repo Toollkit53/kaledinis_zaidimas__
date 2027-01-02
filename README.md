@@ -7,7 +7,7 @@ Naršyklės žaidimas
 Gruodžio 23-iosios naktį užgesus kelrodei Kalėdų žvaigždei, žaidėjas leidžiasi į kelionę per 10 vietovių trijuose etapuose (**I etapas**, **II etapas**, **III etapas**), siekdamas surinkti 10 žvaigždės šukių. Galima pasirinkti gerąją arba blogąją pusę, kurti ir išsaugoti avatarus, prižiūrėti šuniukus bei naudoti eurus ir žuvelių taškus parduotuvėje.
 
 ## Kaip paleisti
-Atidarykite `xxxxx` bet kurioje šiuolaikinėje interneto naršyklėje. 
+Atidarykite `pavogta-zvaigzde-galutinis.html` bet kurioje šiuolaikinėje interneto naršyklėje. 
 
 ## Valdymas
 - **Judėjimas:** `◀` / `▶` arba `A` / `D` (arba ekraniniai mygtukai)
